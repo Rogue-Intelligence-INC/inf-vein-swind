@@ -14,7 +14,23 @@
   "install": {
     "python": "3.12",
     "key_environment": "INF_VEIN_SWIND_KEY_FILE",
-    "command": "pip install cryptography>=42 && pip install --no-index --no-deps --force-reinstall releases/inf-vein-swind-0.1.0rc1/inf_vein_swind-0.1.0rc1-cp312-none-any.whl"
+    "windows": "powershell -ExecutionPolicy Bypass -File .\\install.ps1",
+    "unix": "chmod +x install.sh && ./install.sh",
+    "any": "python3 install.py",
+    "command": "pip install cryptography>=42 && pip install --no-index --no-deps --force-reinstall inf_vein_swind-0.1.0rc1-cp312-none-any.whl"
   },
-  "note": "Encrypted wheel is staged under releases/ as the install package. License key stays outside the repository."
+  "note": "Encrypted wheel + cross-platform kits (zip/tar.gz) staged under releases/. License key stays outside the repository.",
+  "cross_platform": {
+    "packages_dir": "packages/",
+    "zip": "inf-vein-swind-0.1.0rc1-py312-any.zip",
+    "tar_gz": "inf-vein-swind-0.1.0rc1-py312-any.tar.gz",
+    "zip_sha256": "ca8fc3c6f08f2e72da33c87a59b7fa76b23c465c71b1f944bd2b19e3fbf336ed",
+    "tar_gz_sha256": "14f40472b02a1187e8c3caba58140b8398471089da8333f8e76aa4b576fe9539",
+    "platforms": [
+      "windows",
+      "macos",
+      "linux"
+    ],
+    "wheel_tag": "cp312-none-any"
+  }
 }

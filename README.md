@@ -1,54 +1,81 @@
 # inf-vein-swind
 
-独立冻结的 **inf-vein × s-wind** 产品 SDK（加密 wheel 安装包）。
+独立冻结的 **inf-vein × s-wind** 产品 SDK（加密 wheel + **跨平台安装包**）。
 
 - **不修改** 原仓库 [inf-vein](https://github.com/Rogue-Intelligence-INC/inf-vein)
 - 能力：行业题目识别 → 科学信号 →（可选）LLM 整理 → 投入 [s-wind](https://github.com/Rogue-Intelligence-INC/s-wind) 交付
-- Python **3.12** · AES-256-GCM 字节码 wheel · 钥文件在仓外
+- **Windows / macOS / Linux** · CPython **3.12** · AES-256-GCM 字节码 · 钥文件在仓外
 
 当前冻结：**0.1.0rc1**
 
 ---
 
-## 安装包（git 暂存的 wheel）
+## 跨平台安装包
 
-| 文件 | 说明 |
-|---|---|
-| [`releases/inf-vein-swind-0.1.0rc1/inf_vein_swind-0.1.0rc1-cp312-none-any.whl`](releases/inf-vein-swind-0.1.0rc1/inf_vein_swind-0.1.0rc1-cp312-none-any.whl) | 加密安装包 |
-| [`releases/inf-vein-swind-0.1.0rc1/candidate.json`](releases/inf-vein-swind-0.1.0rc1/candidate.json) | 版本 / SHA-256 / 检查记录 |
-| [`releases/inf-vein-swind-0.1.0rc1/WHEEL_SHA256`](releases/inf-vein-swind-0.1.0rc1/WHEEL_SHA256) | `6baf323704ba20105c351d4ad6800ed99651efc6105a1d6167a0495a2ad9dd96` |
+| 包 | 平台 | SHA-256 |
+|---|---|---|
+| [`packages/inf-vein-swind-0.1.0rc1-py312-any.zip`](releases/inf-vein-swind-0.1.0rc1/packages/inf-vein-swind-0.1.0rc1-py312-any.zip) | **Windows**（也可用在其它系统） | `ca8fc3c6f08f2e72da33c87a59b7fa76b23c465c71b1f944bd2b19e3fbf336ed` |
+| [`packages/inf-vein-swind-0.1.0rc1-py312-any.tar.gz`](releases/inf-vein-swind-0.1.0rc1/packages/inf-vein-swind-0.1.0rc1-py312-any.tar.gz) | **Linux / macOS** | `14f40472b02a1187e8c3caba58140b8398471089da8333f8e76aa4b576fe9539` |
+| [`inf_vein_swind-0.1.0rc1-cp312-none-any.whl`](releases/inf-vein-swind-0.1.0rc1/inf_vein_swind-0.1.0rc1-cp312-none-any.whl) | 任意（纯 Python wheel） | `6baf323704ba20105c351d4ad6800ed99651efc6105a1d6167a0495a2ad9dd96` |
 
-### 1. 准备许可证钥（永不进 git）
+清单：[`packages/MANIFEST.json`](releases/inf-vein-swind-0.1.0rc1/packages/MANIFEST.json) · [`packages/SHA256SUMS`](releases/inf-vein-swind-0.1.0rc1/packages/SHA256SUMS)
 
-```powershell
-# 若本地已有冻结钥：
+Wheel 标签 `cp312-none-any`：同一安装包覆盖三平台；原生依赖仅 `cryptography`（从 PyPI 安装）。
+
+### 1. 准备许可证钥（永不进 git / 不进安装包）
+
+```bash
+# Linux / macOS
+export INF_VEIN_SWIND_KEY_FILE="$HOME/.inf-vein-swind/keys/0.1.0rc1.key"
+
+# Windows PowerShell
 $env:INF_VEIN_SWIND_KEY_FILE = "$env:USERPROFILE\.inf-vein-swind\keys\0.1.0rc1.key"
 ```
 
-钥为 **32 字节** 的 base64 文本；由发版方离线分发。
+### 2. 解压并安装
 
-### 2. 安装
-
-```powershell
-cd inf-vein-swind
-# cryptography 需已装在当前 Python（在线一次即可）
-python -m pip install "cryptography>=42"
-python -m pip install --no-index --no-deps --force-reinstall `
-  .\releases\inf-vein-swind-0.1.0rc1\inf_vein_swind-0.1.0rc1-cp312-none-any.whl
-```
-
-或一键校验 SHA + 安装 + 冒烟：
+**Windows**
 
 ```powershell
-$env:INF_VEIN_SWIND_KEY_FILE = "$env:USERPROFILE\.inf-vein-swind\keys\0.1.0rc1.key"
-python tools\install_from_release.py
+Expand-Archive inf-vein-swind-0.1.0rc1-py312-any.zip -DestinationPath .
+cd inf-vein-swind-0.1.0rc1-py312-any
+powershell -ExecutionPolicy Bypass -File .\install.ps1
+# 或: python install.py
 ```
 
-### 3. 可选：对接 `swind` 二进制
+**Linux / macOS**
 
-```powershell
-$env:SWIND_BIN = "C:\path\to\swind.exe"
+```bash
+tar -xzf inf-vein-swind-0.1.0rc1-py312-any.tar.gz
+cd inf-vein-swind-0.1.0rc1-py312-any
+chmod +x install.sh
+./install.sh
+# 或: python3 install.py
 ```
+
+**从本 git 仓库直接装（已含 wheel + 安装脚本）**
+
+```bash
+cd releases/inf-vein-swind-0.1.0rc1
+# Windows: .\install.ps1
+# Unix:    ./install.sh
+# Any:     python3 install.py
+```
+
+一键校验（开发机）：
+
+```bash
+python tools/install_from_release.py
+```
+
+### 3. 可选：对接平台相关的 `swind` 二进制
+
+```bash
+export SWIND_BIN=/path/to/swind      # Linux/macOS
+# Windows: $env:SWIND_BIN = 'C:\path\to\swind.exe'
+```
+
+`swind` 本体按 OS 另发；本 SDK 安装包不内嵌原生优化器。
 
 ---
 
@@ -57,57 +84,41 @@ $env:SWIND_BIN = "C:\path\to\swind.exe"
 ```python
 from inf_vein_swind import Client
 
-c = Client(swind_bin=r"C:\path\to\swind.exe")  # complete=… 可选（LLM）
+c = Client(swind_bin=r"/path/to/swind")  # complete=… 可选（LLM）
 
-# 行业识别（确定性词表/标准/标签）
 hit = c.recognize("Replace gas steam boilers with e-boilers at 110 psig…")
 assert hit["best"]["pack_id"] == "steam_electrification"
 
-# 科学信号
 c.science("thermodynamic heat transfer / fluid continuity…")
-
-# 整理为 S-wind IndustryRequest（use_llm=True 需绑定 complete）
 draft = c.analyze(brief, use_llm=False, customer_id="cust-demo", case_id="steam-1")
-
-# 有 evidence 时投入 s-wind 交付（PENDING 不会被抹掉）
-# result = c.solve(brief, evidence=ev, dir="out/delivery")
+# result = c.solve(brief, evidence=ev, dir="out/delivery")  # PENDING 保留
 ```
 
-CLI：
-
-```text
-python -m inf_vein_swind recognize "…"
-python -m inf_vein_swind science "…"
-python -m inf_vein_swind analyze "…"
-python -m inf_vein_swind install-fate   # 仅运行时注册到宿主 inf-vein，不改其源码
-```
+CLI：`python -m inf_vein_swind recognize|science|analyze|install-fate`
 
 ---
 
-## 与原 inf-vein / s-wind 的关系
+## 与原 inf-vein / s-wind
 
 | 组件 | 角色 |
 |---|---|
 | **inf-vein**（原仓） | 通用 Fate / 证据 / 模型绑定 — **本冻结不改它** |
-| **inf-vein-swind**（本仓） | 行业识别 + 科学信号 + LLM→请求 + s-wind 交付 SDK |
-| **s-wind** | 代数优化 / 多通道交付（图纸·3D·Excel·PENDING） |
-
-可选：`Client.install_fate()` 在**已导入的宿主**进程里注册 Fate 操作，属于运行时挂钩，不是改仓库。
+| **inf-vein-swind**（本仓） | 跨平台行业 SDK 安装包 |
+| **s-wind** | 代数优化 / 多通道交付（按平台提供二进制） |
 
 ---
 
-## 开发与重打加密包
+## 重打包
 
-```powershell
-# 源码自测
-$env:PYTHONPATH = "$PWD"
-python -m pytest tests -q
+```bash
+# 加密 wheel（钥在仓外）
+python tools/build_encrypted_sdk.py \
+  --out "$HOME/.inf-vein-swind/editions/0.1.0rc1" \
+  --key-file "$HOME/.inf-vein-swind/keys/0.1.0rc1.key"
+# 拷贝 .whl → releases/inf-vein-swind-0.1.0rc1/
 
-# 重打 wheel（钥必须在仓外）
-python tools\build_encrypted_sdk.py `
-  --out $env:USERPROFILE\.inf-vein-swind\editions\0.1.0rc1 `
-  --key-file $env:USERPROFILE\.inf-vein-swind\keys\0.1.0rc1.key
-# 再把生成的 .whl 拷回 releases/inf-vein-swind-0.1.0rc1/ 并更新 candidate.json
+# 生成 zip / tar.gz 跨平台套件
+python tools/build_platform_packages.py --version 0.1.0rc1
 ```
 
-详见 [`PACKAGE_README.md`](PACKAGE_README.md)。
+详见 [`PACKAGE_README.md`](PACKAGE_README.md) 与套件内 [`README-INSTALL.md`](releases/inf-vein-swind-0.1.0rc1/README-INSTALL.md)。

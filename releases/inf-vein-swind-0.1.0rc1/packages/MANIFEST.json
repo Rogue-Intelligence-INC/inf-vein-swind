@@ -1,0 +1,38 @@
+{
+  "version": "0.1.0rc1",
+  "python": "3.12",
+  "platforms": [
+    "windows",
+    "macos",
+    "linux"
+  ],
+  "wheel_tag": "cp312-none-any",
+  "archives": [
+    {
+      "file": "inf-vein-swind-0.1.0rc1-py312-any.zip",
+      "sha256": "ca8fc3c6f08f2e72da33c87a59b7fa76b23c465c71b1f944bd2b19e3fbf336ed",
+      "bytes": 57249,
+      "primary_for": [
+        "windows"
+      ]
+    },
+    {
+      "file": "inf-vein-swind-0.1.0rc1-py312-any.tar.gz",
+      "sha256": "14f40472b02a1187e8c3caba58140b8398471089da8333f8e76aa4b576fe9539",
+      "bytes": 56456,
+      "primary_for": [
+        "linux",
+        "macos"
+      ]
+    }
+  ],
+  "wheel": {
+    "file": "../inf_vein_swind-0.1.0rc1-cp312-none-any.whl",
+    "sha256": "6baf323704ba20105c351d4ad6800ed99651efc6105a1d6167a0495a2ad9dd96"
+  },
+  "installers": [
+    "install.sh",
+    "install.ps1",
+    "install.py"
+  ]
+}
