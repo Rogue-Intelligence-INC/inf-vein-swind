@@ -1,16 +1,19 @@
-"""Public SDK API: recognize → science → LLM analyze → s-wind solve."""
+"""Public SDK API: recognize -> science -> LLM analyze -> s-wind solve.
+
+Every public method runs its work as an SDK Fate operation inside the host
+inf-vein Fate runtime and returns Fate's integrated result (with a fate
+record). If the Fate runtime is unavailable, FateUnavailableError is raised.
+"""
 from __future__ import annotations
 
-from copy import deepcopy
 from pathlib import Path
 from typing import Any, Callable
 
-from . import recognize
-from . import swind_runner
+from .fate_adapter import FateExecutionError, FateUnavailableError, run_through_fate
 
 
 class Client:
-    """inf-vein × s-wind product SDK (standalone freeze; does not modify base inf-vein)."""
+    """inf-vein x s-wind product SDK. All results are integrated by Fate."""
 
     def __init__(
         self,
@@ -21,6 +24,9 @@ class Client:
         self.swind_bin = swind_bin
         self.complete = complete
 
+    def _bin(self) -> str:
+        return self.swind_bin or ""
+
     def recognize(
         self,
         brief: str,
@@ -30,24 +36,15 @@ class Client:
         top_k: int = 5,
         refine: bool = False,
     ) -> dict:
-        hit = recognize.recognize_industry(brief, tags=tags, standards=standards, top_k=top_k)
-        if refine:
-            if self.complete is None:
-                raise RuntimeError("refine=True requires Client(complete=...)")
-            refined = recognize.refine_with_llm(brief, hit, self.complete)
-            hit = deepcopy(hit)
-            hit["llm_refine"] = refined
-            pick = refined.get("pack_id")
-            for row in hit.get("top") or []:
-                if row["pack_id"] == pick:
-                    hit["best"] = deepcopy(row)
-                    hit["best"]["llm_confidence"] = refined.get("confidence")
-                    hit["best"]["llm_why"] = refined.get("why")
-                    break
-        return hit
+        return run_through_fate(
+            "recognize",
+            {"brief": brief, "tags": list(tags or []), "standards": list(standards or [])},
+            {"top_k": int(top_k), "refine": bool(refine)},
+            complete=self.complete,
+        )
 
     def science(self, brief: str, *, top_k: int = 5) -> dict:
-        return recognize.recognize_science(brief, top_k=top_k)
+        return run_through_fate("science", {"brief": brief}, {"top_k": int(top_k)})
 
     def analyze(
         self,
@@ -59,47 +56,32 @@ class Client:
         tags: list[str] | None = None,
         standards: list[str] | None = None,
     ) -> dict:
-        industry = self.recognize(brief, tags=tags, standards=standards, refine=use_llm)
-        science = self.science(brief)
-        if industry.get("best") and industry["best"].get("science"):
-            science = dict(science)
-            pack_sci = {
-                "field_id": "pack_declared",
-                "score": industry["best"].get("score") or 1,
-                "hits": list(industry["best"]["science"]),
-                "subjects": list(industry["best"]["science"]),
-            }
-            science["top"] = [pack_sci] + list(science.get("top") or [])
-            science["best"] = pack_sci
-            science["status"] = "matched"
-        llm_block = None
-        llm_fields: dict = {}
-        if use_llm:
-            if self.complete is None:
-                raise RuntimeError("use_llm=True requires Client(complete=...)")
-            llm_block = recognize.analyze_with_llm(brief, industry, science, self.complete)
-            llm_fields = llm_block["llm_fields"]
-        request = recognize.draft_request_from_recognition(
-            industry, customer_id=customer_id, case_id=case_id, brief=brief, llm_fields=llm_fields
+        return run_through_fate(
+            "analyze",
+            {
+                "brief": brief,
+                "customer_id": customer_id,
+                "case_id": case_id,
+                "tags": list(tags or []),
+                "standards": list(standards or []),
+            },
+            {"use_llm": bool(use_llm), "customer_id": customer_id, "case_id": case_id},
+            complete=self.complete,
         )
-        return {
-            "industry": industry,
-            "science": science,
-            "request": request,
-            "llm": None if llm_block is None else llm_block.get("llm"),
-            "pending_still_open": True if llm_block is None else bool(llm_block.get("pending_still_open")),
-        }
 
     def route(self, request: dict) -> dict:
-        return swind_runner.route(request, binary=self.swind_bin)
+        return run_through_fate("route", request, {"binary": self._bin()})
 
     def assemble(self, request: dict, evidence: dict, *, dir: str | Path | None = None) -> dict:
-        out = Path(dir) if dir else None
-        return swind_runner.assemble(request, evidence, out_dir=out, binary=self.swind_bin)
+        return run_through_fate(
+            "assemble", {"request": request, "evidence": evidence}, {"dir": str(dir) if dir else "", "binary": self._bin()}
+        )
 
     def export(self, pack: str, evidence: dict, *, dir: str | Path, channels: str | None = None) -> dict:
-        return swind_runner.export_from_evidence(
-            pack, evidence, out_dir=Path(dir), channels=channels, binary=self.swind_bin
+        return run_through_fate(
+            "export",
+            {"pack": pack, "evidence": evidence},
+            {"dir": str(dir), "channels": channels or "", "binary": self._bin()},
         )
 
     def solve(
@@ -112,14 +94,27 @@ class Client:
         customer_id: str = "cust-infvein",
         case_id: str = "case-001",
     ) -> dict:
-        analysis = self.analyze(brief, use_llm=use_llm, customer_id=customer_id, case_id=case_id)
-        out: dict[str, Any] = {"analysis": analysis, "request": analysis["request"], "delivery": None}
+        value: dict[str, Any] = {"brief": brief, "customer_id": customer_id, "case_id": case_id}
         if evidence is not None:
-            out["delivery"] = self.assemble(analysis["request"], evidence, dir=dir)
-        return out
+            value["evidence"] = evidence
+        return run_through_fate(
+            "solve",
+            value,
+            {
+                "use_llm": bool(use_llm),
+                "dir": str(dir) if dir else "",
+                "binary": self._bin(),
+                "customer_id": customer_id,
+                "case_id": case_id,
+            },
+            complete=self.complete,
+        )
 
     def install_fate(self) -> list[str]:
-        """Optionally register Fate ops into a host inf-vein process (does not modify its source tree)."""
+        """Register SDK Fate ops into a host inf-vein process (does not modify its source tree)."""
         from .fate_adapter import install
 
         return install(swind_bin=self.swind_bin, complete=self.complete)
+
+
+__all__ = ["Client", "FateUnavailableError", "FateExecutionError"]

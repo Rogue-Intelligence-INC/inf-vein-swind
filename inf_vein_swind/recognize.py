@@ -244,7 +244,8 @@ def analyze_with_llm(brief: str, recognition: dict, science: dict, complete) -> 
     from .llm_json import call as llm_call
 
     best = recognition.get("best") or {}
-    pack_id = best.get("pack_id") or "steam_electrification"
+    # No recognized pack: stay unresolved; never substitute a default pack.
+    pack_id = best.get("pack_id") or None
     out = llm_call(
         complete,
         "industry_request_analyze",
