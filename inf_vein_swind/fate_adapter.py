@@ -96,7 +96,12 @@ def _recognize(brief, tags, standards, top_k, refine, complete):
         hit = dict(hit)
         hit["llm_refine"] = refined
         pick = refined.get("pack_id")
-        for row in hit.get("top") or []:
+        if hit.get("status") == "matched" and not pick:
+            # The model found no industry pack among the supported candidates: abstain.
+            hit["status"] = "unmatched"
+            hit["best"] = None
+            hit["unmatched_reason"] = "llm_refine_no_industry_pack"
+        for row in (hit.get("top") or []) if hit.get("status") == "matched" else []:
             if row["pack_id"] == pick:
                 from copy import deepcopy
 
@@ -358,6 +363,65 @@ def run_through_fate(short: str, value: Any, arguments: dict | None = None, *, c
         "reason": "fate_" + str(executed.get("status")),
         "fate": record,
     }
+
+
+# ------------------------------------------ rc27 extension provider (swind) ---
+
+BRIDGE_PREFIX = "swind."
+
+
+def _sdk_specs():
+    return [
+        ("recognize", "S-wind SDK industry pack recognition, integrated by Fate.",
+         {"top_k": {"type": "integer", "default": 5}, "refine": {"type": "boolean", "default": False}},
+         _p_recognize, _o_recognize, "industry_compute"),
+        ("science", "S-wind SDK science field signals, integrated by Fate.",
+         {"top_k": {"type": "integer", "default": 5}}, _p_science, _o_science, "science_signal"),
+        ("analyze", "S-wind SDK recognize + science + request draft, integrated by Fate.",
+         {"use_llm": {"type": "boolean", "default": False}, **_IDS}, _p_analyze, _o_analyze, "industry_compute"),
+        ("solve", "S-wind SDK analyze + optional s-wind assemble, integrated by Fate.",
+         {"use_llm": {"type": "boolean", "default": False}, "dir": {"type": "string", "default": ""}, **_BIN, **_IDS},
+         _p_solve, _o_solve, "industry_compute"),
+        ("route", "S-wind SDK s-wind industry route, integrated by Fate.", dict(_BIN), _p_route, _o_swind,
+         "industry_compute"),
+        ("assemble", "S-wind SDK s-wind assemble, integrated by Fate.",
+         {"dir": {"type": "string", "default": ""}, **_BIN}, _p_assemble, _o_swind, "industry_compute"),
+        ("export", "S-wind SDK s-wind export from evidence, integrated by Fate.",
+         {"dir": {"type": "string", "default": ""}, "channels": {"type": "string", "default": ""}, **_BIN},
+         _p_export, _o_swind, "industry_compute"),
+    ]
+
+
+def provide(registrar) -> list[str]:
+    """rc27 extension provider for ``valhalla_server.swind_bridge`` / ``fate_extensions``.
+
+    Registers ``swind.<op>`` operations through ``registrar.register`` so each one runs
+    through ``fate_runtime.execute`` (proposal -> obligations -> task_gate -> signed
+    task_artifact). Authorities are non-reserved; no custom publisher is installed.
+    """
+    names = []
+    for short, desc, params, produce, obligations, authority in _sdk_specs():
+        names.append(registrar.register(
+            short, registrar.Operation(desc, params, produce, obligations, authority)))
+    return names
+
+
+def run_bridge(short: str, value: Any, arguments: dict | None = None, *,
+               complete: Callable[..., Any] | None = None) -> dict:
+    """Run ``swind.<short>`` through the host rc27 S-wind bridge (installs the provider if needed)."""
+    host()
+    try:
+        bridge = importlib.import_module("valhalla_server.swind_bridge")
+    except ImportError as exc:
+        raise FateUnavailableError(
+            f"host valhalla_server.swind_bridge unavailable (requires inf-vein rc27+): {exc!r}") from exc
+    bridge.install(provide)
+    op = BRIDGE_PREFIX + short
+    try:
+        return bridge.run(op, value, arguments=dict(arguments or {}), complete=complete,
+                          context={"complete": complete})
+    except Exception as exc:
+        raise FateExecutionError(f"Fate execution failed for {op}: {type(exc).__name__}: {exc}") from exc
 
 
 # ------------------------------------------------- host registration (opt) ---
