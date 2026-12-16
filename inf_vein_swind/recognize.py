@@ -30,39 +30,50 @@ def score_pack(brief: str, pack: dict, *, tags: list[str] | None = None, standar
     std_l = [s.upper().replace("-", "_") for s in (standards or [])]
     score = 0
     reasons: list[str] = []
+    # Distinct catalog terms found in the brief text, and whether the caller
+    # explicitly supplied a tag / standard of this pack (caller intent).
+    brief_terms: set[str] = set()
+    caller_declared = False
 
     for std in pack.get("standards") or []:
         key = std.upper().replace("-", "_")
         if any(p == key or key in p or p in key for p in std_l):
             score += 100
             reasons.append(f"explicit standard {std}")
+            caller_declared = True
         token = std.split("_")[0].lower()
         if len(token) >= 3 and _contains_phrase(hay, token):
             score += 40
             reasons.append(f"brief standard token {token}")
+            brief_terms.add(token)
 
     for tag in pack.get("tags") or []:
         t = _norm(tag)
         if t in tags_l:
             score += 50
             reasons.append(f"tag {t}")
+            caller_declared = True
         elif _contains_phrase(hay, t) or _contains_phrase(hay, t.replace("_", " ")):
             score += 25
             reasons.append(f"brief tag {t}")
+            brief_terms.add(t.replace("_", " "))
 
     for phrase in pack.get("lexicon") or []:
         if _contains_phrase(hay, phrase):
             score += 18
             reasons.append(f"lexicon '{phrase}'")
+            brief_terms.add(_norm(phrase))
 
     for sci in pack.get("science") or []:
         if _contains_phrase(hay, sci.replace("_", " ")):
             score += 12
             reasons.append(f"science hint {sci}")
+            brief_terms.add(sci.replace("_", " "))
 
     if _contains_phrase(hay, pack["id"].replace("_", " ")) or pack["id"] in hay:
         score += 15
         reasons.append(f"pack id {pack['id']}")
+        brief_terms.add(pack["id"].replace("_", " "))
 
     return {
         "pack_id": pack["id"],
@@ -76,6 +87,8 @@ def score_pack(brief: str, pack: dict, *, tags: list[str] | None = None, standar
         "science": list(pack.get("science") or []),
         "pending_scope": list(pack.get("pending_scope") or []),
         "optimizer_example": pack.get("optimizer_example") or "",
+        "brief_terms": sorted(brief_terms),
+        "caller_declared": caller_declared,
     }
 
 
@@ -92,22 +105,82 @@ def recognize_industry(
     scored = [score_pack(brief, p, tags=tags, standards=standards) for p in INDUSTRY_PACKS]
     scored = [s for s in scored if s["score"] > 0]
     scored.sort(key=lambda s: (-s["score"], s["pack_id"]))
-    if not scored:
+    science = recognize_science(brief, top_k=len(SCIENCE_FIELDS))
+    supported: list[dict] = []
+    insufficient: list[dict] = []
+    for row in scored:
+        why = _insufficient_evidence(row, science)
+        if why is None:
+            supported.append(row)
+        else:
+            insufficient.append({**row, "insufficient_reason": why})
+    if not supported:
         return {
             "status": "unmatched",
             "brief": brief,
             "top": [],
             "best": None,
             "catalog_size": len(INDUSTRY_PACKS),
+            "insufficient_candidates": insufficient,
+            "unmatched_reason": (
+                "insufficient_industry_evidence" if insufficient else "no_catalog_signal"
+            ),
         }
-    top = scored[: max(1, top_k)]
+    top = supported[: max(1, top_k)]
     return {
         "status": "matched",
         "brief": brief,
         "top": top,
         "best": deepcopy(top[0]),
         "catalog_size": len(INDUSTRY_PACKS),
+        "insufficient_candidates": insufficient,
     }
+
+
+def _science_field_subjects() -> dict[str, set[str]]:
+    return {f["id"]: set(f.get("subjects") or []) for f in SCIENCE_FIELDS}
+
+
+def _independent_terms(terms: list[str]) -> list[str]:
+    """Collapse terms that are substrings of another matched term (tag + lexicon of one phrase)."""
+    uniq = sorted(set(terms), key=lambda t: (-len(t), t))
+    kept: list[str] = []
+    for t in uniq:
+        if not any(t in k for k in kept):
+            kept.append(t)
+    return kept
+
+
+def _insufficient_evidence(row: dict, science: dict) -> str | None:
+    """Return why a scored pack lacks industry evidence, or None when it is supported.
+
+    Generic rule (no brief-specific strings): a pack whose only brief evidence is a
+    single catalog term is weakly supported. If that brief is driven by science /
+    mathematics content that lies outside the pack's declared science, the lone
+    term (for example a material or object name) is treated as incidental and the
+    pack is not accepted. Caller-declared tags/standards and multi-term evidence
+    are always sufficient.
+    """
+    if row.get("caller_declared"):
+        return None
+    terms = _independent_terms(list(row.get("brief_terms") or []))
+    if len(terms) != 1:
+        return None
+    pack_science = set(row.get("science") or [])
+    field_subjects = _science_field_subjects()
+    outside = []
+    for hit in science.get("top") or []:
+        fid = hit.get("field_id")
+        if fid in pack_science or (field_subjects.get(fid, set()) & pack_science):
+            continue
+        outside.append(hit)
+    if not outside:
+        return None
+    strongest = max(int(h.get("score") or 0) for h in outside)
+    if strongest < int(row.get("score") or 0):
+        return None
+    names = ",".join(sorted(str(h.get("field_id")) for h in outside))
+    return f"single_weak_term:{terms[0]};science_outside_pack:{names}"
 
 
 def recognize_science(brief: str, *, top_k: int = 5) -> dict:
@@ -181,8 +254,9 @@ def draft_request_from_recognition(
             }
         )
     return {
-        "customer_id": llm_fields.get("customer_id") or customer_id,
-        "case_id": llm_fields.get("case_id") or case_id,
+        # Caller-provided identifiers win; LLM suggestions only fill blank identifiers.
+        "customer_id": customer_id if str(customer_id or "").strip() else (llm_fields.get("customer_id") or customer_id),
+        "case_id": case_id if str(case_id or "").strip() else (llm_fields.get("case_id") or case_id),
         "title": llm_fields.get("title") or (best.get("title") or "Industry screening"),
         "brief": text,
         "prefer_standards": llm_fields.get("prefer_standards") or list((pack or {}).get("standards") or best.get("standards") or []),
@@ -210,7 +284,8 @@ def refine_with_llm(brief: str, recognition: dict, complete) -> dict:
     top = recognition.get("top") or []
     if not top:
         return {"pack_id": None, "confidence": 0.0, "why": "no_deterministic_candidates"}
-    enum_ids = sorted(set(r["pack_id"] for r in top) | set(pack_ids()))
+    # Only deterministically supported candidates may be chosen; "" means no industry pack fits.
+    enum_ids = sorted(set(r["pack_id"] for r in top)) + [""]
     catalog = [
         {
             "id": r["pack_id"],
@@ -225,8 +300,11 @@ def refine_with_llm(brief: str, recognition: dict, complete) -> dict:
         complete,
         "industry_pack_refine",
         (
-            "Confirm the single best industry pack_id for the brief. "
+            "Confirm the single best industry pack_id for the brief among deterministic_top. "
             "Prefer the deterministic top candidate unless clearly wrong. "
+            "If the brief is a general science, physics or mathematics problem, or otherwise "
+            "does not describe any listed industry task, return an empty pack_id. "
+            "Do not choose a pack only because a material or object word overlaps its tags. "
             "Do not invent pack ids outside the enum."
         ),
         {"brief": brief, "deterministic_top": catalog},
@@ -244,7 +322,8 @@ def analyze_with_llm(brief: str, recognition: dict, science: dict, complete) -> 
     from .llm_json import call as llm_call
 
     best = recognition.get("best") or {}
-    pack_id = best.get("pack_id") or "steam_electrification"
+    # No recognized pack: stay unresolved; never substitute a default pack.
+    pack_id = best.get("pack_id") or None
     out = llm_call(
         complete,
         "industry_request_analyze",

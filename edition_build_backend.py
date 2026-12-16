@@ -136,7 +136,10 @@ def build_wheel(wheel_directory, config_settings=None, metadata_directory=None):
     files[info + "/WHEEL"] = (
         b"Wheel-Version: 1.0\nGenerator: inf-vein-swind-protected-build\nRoot-Is-Purelib: true\nTag: cp312-none-any\n"
     )
-    files[info + "/entry_points.txt"] = b"[console_scripts]\ninf-vein-swind = inf_vein_swind.cli:main\n"
+    files[info + "/entry_points.txt"] = (
+        b"[console_scripts]\ninf-vein-swind = inf_vein_swind.cli:main\n"
+        b"\n[inf_vein.fate_extensions]\nswind = inf_vein_swind.fate_adapter:provide\n"
+    )
     records = []
     wheel_path = Path(wheel_directory) / (dist + "-cp312-none-any.whl")
     with zipfile.ZipFile(wheel_path, "w", compression=zipfile.ZIP_DEFLATED) as zf:

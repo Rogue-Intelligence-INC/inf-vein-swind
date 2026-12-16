@@ -14,9 +14,9 @@
 
 | 包 | 平台 | SHA-256 |
 |---|---|---|
-| [`packages/inf-vein-swind-0.1.0rc1-py312-any.zip`](releases/inf-vein-swind-0.1.0rc1/packages/inf-vein-swind-0.1.0rc1-py312-any.zip) | **Windows**（也可用在其它系统） | `ca8fc3c6f08f2e72da33c87a59b7fa76b23c465c71b1f944bd2b19e3fbf336ed` |
-| [`packages/inf-vein-swind-0.1.0rc1-py312-any.tar.gz`](releases/inf-vein-swind-0.1.0rc1/packages/inf-vein-swind-0.1.0rc1-py312-any.tar.gz) | **Linux / macOS** | `14f40472b02a1187e8c3caba58140b8398471089da8333f8e76aa4b576fe9539` |
-| [`inf_vein_swind-0.1.0rc1-cp312-none-any.whl`](releases/inf-vein-swind-0.1.0rc1/inf_vein_swind-0.1.0rc1-cp312-none-any.whl) | 任意（纯 Python wheel） | `6baf323704ba20105c351d4ad6800ed99651efc6105a1d6167a0495a2ad9dd96` |
+| [`packages/inf-vein-swind-0.1.0rc1-py312-any.zip`](releases/inf-vein-swind-0.1.0rc1/packages/inf-vein-swind-0.1.0rc1-py312-any.zip) | **Windows**（也可用在其它系统） | `20cb2d759ad4991a8c7aa962543f4858149d2dd18517b365abc99c2fc2979832` |
+| [`packages/inf-vein-swind-0.1.0rc1-py312-any.tar.gz`](releases/inf-vein-swind-0.1.0rc1/packages/inf-vein-swind-0.1.0rc1-py312-any.tar.gz) | **Linux / macOS** | `33ed3b3cfa015b5198749d9c5c8d50c02451cd0b413937f650c2942d8a214234` |
+| [`inf_vein_swind-0.1.0rc1-cp312-none-any.whl`](releases/inf-vein-swind-0.1.0rc1/inf_vein_swind-0.1.0rc1-cp312-none-any.whl) | 任意（纯 Python wheel） | `e13aed8fa6136ac81a3ee95031bb6a7449a8f665c7cec22179dc30685f795597` |
 
 清单：[`packages/MANIFEST.json`](releases/inf-vein-swind-0.1.0rc1/packages/MANIFEST.json) · [`packages/SHA256SUMS`](releases/inf-vein-swind-0.1.0rc1/packages/SHA256SUMS)
 

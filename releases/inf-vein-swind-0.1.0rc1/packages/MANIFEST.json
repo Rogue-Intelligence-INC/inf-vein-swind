@@ -10,16 +10,16 @@
   "archives": [
     {
       "file": "inf-vein-swind-0.1.0rc1-py312-any.zip",
-      "sha256": "ca8fc3c6f08f2e72da33c87a59b7fa76b23c465c71b1f944bd2b19e3fbf336ed",
-      "bytes": 57249,
+      "sha256": "20cb2d759ad4991a8c7aa962543f4858149d2dd18517b365abc99c2fc2979832",
+      "bytes": 79393,
       "primary_for": [
         "windows"
       ]
     },
     {
       "file": "inf-vein-swind-0.1.0rc1-py312-any.tar.gz",
-      "sha256": "14f40472b02a1187e8c3caba58140b8398471089da8333f8e76aa4b576fe9539",
-      "bytes": 56456,
+      "sha256": "33ed3b3cfa015b5198749d9c5c8d50c02451cd0b413937f650c2942d8a214234",
+      "bytes": 78642,
       "primary_for": [
         "linux",
         "macos"
@@ -28,7 +28,7 @@
   ],
   "wheel": {
     "file": "../inf_vein_swind-0.1.0rc1-cp312-none-any.whl",
-    "sha256": "6baf323704ba20105c351d4ad6800ed99651efc6105a1d6167a0495a2ad9dd96"
+    "sha256": "e13aed8fa6136ac81a3ee95031bb6a7449a8f665c7cec22179dc30685f795597"
   },
   "installers": [
     "install.sh",

@@ -12,3 +12,6 @@ dependencies = ["cryptography>=42"]
 
 [project.scripts]
 inf-vein-swind = "inf_vein_swind.cli:main"
+
+[project.entry-points."inf_vein.fate_extensions"]
+swind = "inf_vein_swind.fate_adapter:provide"
