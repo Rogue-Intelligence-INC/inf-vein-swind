@@ -1,0 +1,6 @@
+﻿rank,candidate_id,decision,objective_value,objective_value_f,gap,gap_f,detail,pending_scope
+1,cust-pkg/steam-pkg/alt-1,e-boiler 2 MW | no steam HP,1000000/1,1000000,,0,lowest cost,CSA_B51_ONTARIO; REFRIG_CODE_HP
+2,cust-pkg/steam-pkg/alt-2,e-boiler 2 MW | steam HP 500 kW,1050000/1,1050000,,0.05,same e-boiler family,CSA_B51_ONTARIO; REFRIG_CODE_HP
+3,cust-pkg/steam-pkg/alt-3,HTHP cascade | no e-boiler,1100000/1,1100000,,0.1,heat-pump led,CSA_B51_ONTARIO; REFRIG_CODE_HP
+4,cust-pkg/steam-pkg/alt-4,electrode 1 MW + HTHP,1120000/1,1120000,,0.12,hybrid,CSA_B51_ONTARIO; REFRIG_CODE_HP
+5,cust-pkg/steam-pkg/alt-5,gas baseline retrofit,900000/1,900000,,-0.1,keep gas,CSA_B51_ONTARIO; REFRIG_CODE_HP

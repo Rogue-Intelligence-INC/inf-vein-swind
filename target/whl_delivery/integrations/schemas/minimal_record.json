@@ -1,0 +1,42 @@
+{
+  "$id": "swind.minimal_record.v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": true,
+  "properties": {
+    "candidate_id": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "case_id": {
+      "type": "string"
+    },
+    "decision": {
+      "type": "string"
+    },
+    "objective_value": {
+      "description": "Exact rational n/d",
+      "type": "string"
+    },
+    "pack_id": {
+      "type": "string"
+    },
+    "pending_scope": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "rank": {
+      "minimum": 1,
+      "type": "integer"
+    }
+  },
+  "required": [
+    "candidate_id",
+    "decision",
+    "objective_value",
+    "pending_scope",
+    "pack_id"
+  ],
+  "type": "object"
+}

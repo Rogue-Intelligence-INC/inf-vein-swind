@@ -1,0 +1,236 @@
+{
+  "accessors": [
+    {
+      "bufferView": 0,
+      "componentType": 5126,
+      "count": 8,
+      "max": [
+        3.5,
+        2.2,
+        2.4
+      ],
+      "min": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 1,
+      "componentType": 5123,
+      "count": 36,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 2,
+      "componentType": 5126,
+      "count": 8,
+      "max": [
+        8.3,
+        2.0,
+        2.2
+      ],
+      "min": [
+        5.5,
+        0.0,
+        0.0
+      ],
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 3,
+      "componentType": 5123,
+      "count": 36,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 4,
+      "componentType": 5126,
+      "count": 8,
+      "max": [
+        10.3,
+        3.1,
+        3.0
+      ],
+      "min": [
+        0.0,
+        2.5,
+        0.0
+      ],
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 5,
+      "componentType": 5123,
+      "count": 36,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 6,
+      "componentType": 5126,
+      "count": 8,
+      "max": [
+        11.3,
+        5.0,
+        4.5
+      ],
+      "min": [
+        -1.0,
+        -1.0,
+        -0.5
+      ],
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 7,
+      "componentType": 5123,
+      "count": 36,
+      "type": "SCALAR"
+    }
+  ],
+  "asset": {
+    "generator": "swind.scene.v1",
+    "version": "2.0"
+  },
+  "bufferViews": [
+    {
+      "buffer": 0,
+      "byteLength": 96,
+      "byteOffset": 0,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteLength": 72,
+      "byteOffset": 96,
+      "target": 34963
+    },
+    {
+      "buffer": 0,
+      "byteLength": 96,
+      "byteOffset": 168,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteLength": 72,
+      "byteOffset": 264,
+      "target": 34963
+    },
+    {
+      "buffer": 0,
+      "byteLength": 96,
+      "byteOffset": 336,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteLength": 72,
+      "byteOffset": 432,
+      "target": 34963
+    },
+    {
+      "buffer": 0,
+      "byteLength": 96,
+      "byteOffset": 504,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteLength": 72,
+      "byteOffset": 600,
+      "target": 34963
+    }
+  ],
+  "buffers": [
+    {
+      "byteLength": 672,
+      "uri": "data:application/octet-stream;base64,AAAAAAAAAAAAAAAAAABgQAAAAAAAAAAAAABgQM3MDEAAAAAAAAAAAM3MDEAAAAAAAAAAAAAAAACamRlAAABgQAAAAACamRlAAABgQM3MDECamRlAAAAAAM3MDECamRlAAAABAAIAAAACAAMABAAGAAUABAAHAAYAAAAFAAEAAAAEAAUAAwACAAYAAwAGAAcAAAADAAcAAAAHAAQAAQAFAAYAAQAGAAIAAACwQAAAAAAAAAAAzcwEQQAAAAAAAAAAzcwEQQAAAEAAAAAAAACwQAAAAEAAAAAAAACwQAAAAADNzAxAzcwEQQAAAADNzAxAzcwEQQAAAEDNzAxAAACwQAAAAEDNzAxAAAABAAIAAAACAAMABAAGAAUABAAHAAYAAAAFAAEAAAAEAAUAAwACAAYAAwAGAAcAAAADAAcAAAAHAAQAAQAFAAYAAQAGAAIAAAAAAAAAIEAAAAAAzcwkQQAAIEAAAAAAzcwkQWZmRkAAAAAAAAAAAGZmRkAAAAAAAAAAAAAAIEAAAEBAzcwkQQAAIEAAAEBAzcwkQWZmRkAAAEBAAAAAAGZmRkAAAEBAAAABAAIAAAACAAMABAAGAAUABAAHAAYAAAAFAAEAAAAEAAUAAwACAAYAAwAGAAcAAAADAAcAAAAHAAQAAQAFAAYAAQAGAAIAAACAvwAAgL8AAAC/zcw0QQAAgL8AAAC/zcw0QQAAoEAAAAC/AACAvwAAoEAAAAC/AACAvwAAgL8AAJBAzcw0QQAAgL8AAJBAzcw0QQAAoEAAAJBAAACAvwAAoEAAAJBAAAABAAIAAAACAAMABAAGAAUABAAHAAYAAAAFAAEAAAAEAAUAAwACAAYAAwAGAAcAAAADAAcAAAAHAAQAAQAFAAYAAQAGAAIA"
+    }
+  ],
+  "extras": {
+    "candidate_id": "cust-w/s1/alt-3",
+    "decision": "HTHP cascade | no e-boiler",
+    "note": "Planning AABB mesh — not a fabrication solid model"
+  },
+  "meshes": [
+    {
+      "name": "e_boiler",
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 0
+          },
+          "indices": 1,
+          "mode": 4
+        }
+      ]
+    },
+    {
+      "name": "hthp",
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 2
+          },
+          "indices": 3,
+          "mode": 4
+        }
+      ]
+    },
+    {
+      "name": "pipe_rack",
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 4
+          },
+          "indices": 5,
+          "mode": 4
+        }
+      ]
+    },
+    {
+      "name": "clearance",
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 6
+          },
+          "indices": 7,
+          "mode": 4
+        }
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "mesh": 0,
+      "name": "e_boiler"
+    },
+    {
+      "mesh": 1,
+      "name": "hthp"
+    },
+    {
+      "mesh": 2,
+      "name": "pipe_rack"
+    },
+    {
+      "mesh": 3,
+      "name": "clearance"
+    }
+  ],
+  "scene": 0,
+  "scenes": [
+    {
+      "nodes": [
+        0,
+        1,
+        2,
+        3
+      ]
+    }
+  ]
+}

@@ -7,6 +7,9 @@ build/
 .venv/
 *.key
 *.b64
-releases/**/*.whl
+# Encrypted wheels under releases/<version>/ are staged intentionally as install packages.
+# Keys (*.key / *.b64) must NEVER be committed.
 releases/**/*.enc
 .pytest_cache/
+packages/.staging/
+

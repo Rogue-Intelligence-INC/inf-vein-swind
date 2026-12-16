@@ -1,0 +1,3 @@
+﻿scope_id,status,rule
+CSA_B51_ONTARIO,PENDING,Do not upgrade to OK without external evidence
+REFRIG_CODE_HP,PENDING,Do not upgrade to OK without external evidence

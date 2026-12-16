@@ -1,0 +1,73 @@
+{
+  "ai_mode": "plant_engineer",
+  "channels": [
+    "algebraic",
+    "markdown",
+    "excel",
+    "drawings",
+    "scene_3d",
+    "gltf",
+    "obj",
+    "integrations",
+    "ai"
+  ],
+  "domain": "industry",
+  "notes": [
+    "Primary: SVG/DXF plan + glTF/OBJ + Excel BOM-style sheets.",
+    "AHJ / listing / CRN remain PENDING until external evidence."
+  ],
+  "pack_id": "steam_electrification",
+  "schema": "swind.integrations.v1",
+  "software": [
+    {
+      "artifacts": [
+        "drawings/plan.dxf"
+      ],
+      "handshake": "import",
+      "id": "autocad_librecad",
+      "notes": "DXF R12 plan envelope — map blocks to plant families.",
+      "title": "AutoCAD / LibreCAD / QCAD"
+    },
+    {
+      "artifacts": [
+        "scene_rank1.gltf",
+        "scene_rank1.obj",
+        "scene_3d.json"
+      ],
+      "handshake": "import",
+      "id": "blender_freecad",
+      "notes": "AABB planning solids; not fabrication BIM.",
+      "title": "Blender / FreeCAD / MeshLab"
+    },
+    {
+      "artifacts": [
+        "excel/alternatives.csv",
+        "excel/summary.csv",
+        "excel/pending.csv"
+      ],
+      "handshake": "csv",
+      "id": "excel_sheets",
+      "notes": "UTF-8 BOM CSV.",
+      "title": "Excel / Google Sheets / LibreOffice"
+    },
+    {
+      "artifacts": [
+        "integrations/bim_envelope.json"
+      ],
+      "handshake": "import",
+      "id": "ifc_spatial",
+      "notes": "Spatial AABB nodes for Revit/IFC mappers — not IFC4 binary.",
+      "title": "BIM / IFC spatial (handoff JSON)"
+    },
+    {
+      "artifacts": [
+        "ai_context.json",
+        "integrations/ai_host.json"
+      ],
+      "handshake": "api",
+      "id": "openai_compatible",
+      "notes": "Messages + tools + guardrails; never upgrade PENDING.",
+      "title": "OpenAI-compatible LLM host"
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "$id": "swind.survey_geojson.v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "features": {
+      "items": {
+        "properties": {
+          "geometry": {
+            "type": "object"
+          },
+          "properties": {
+            "properties": {
+              "candidate_id": {
+                "type": "string"
+              },
+              "decision": {
+                "type": "string"
+              },
+              "pack_id": {
+                "type": "string"
+              },
+              "pending_scope": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "candidate_id",
+              "pack_id",
+              "pending_scope"
+            ],
+            "type": "object"
+          },
+          "type": {
+            "const": "Feature"
+          }
+        },
+        "required": [
+          "type",
+          "properties",
+          "geometry"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "type": {
+      "const": "FeatureCollection"
+    }
+  },
+  "required": [
+    "type",
+    "features"
+  ],
+  "type": "object"
+}

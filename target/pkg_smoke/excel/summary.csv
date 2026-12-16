@@ -1,0 +1,11 @@
+﻿field,value
+customer_id,cust-pkg
+case_id,steam-pkg
+pack_id,steam_electrification
+objective,annualised cost
+unit,CAD/a
+evaluated,48
+feasible,12
+candidates,5
+pending,CSA_B51_ONTARIO; REFRIG_CODE_HP
+standards,ASME_BPVC; CSA_B51_ONTARIO; ASHRAE_G12_LEGIONELLA; EPA_40CFR98_C1; CSA_B52_ASHRAE_15_34

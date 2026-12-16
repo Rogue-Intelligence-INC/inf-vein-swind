@@ -1,0 +1,36 @@
+{
+  "note": "Hosts should implement these tools against the delivery directory.",
+  "schema": "swind.ai_host_tools.v1",
+  "tools": {
+    "export_channel": {
+      "action": "materialize",
+      "args": [
+        "channel"
+      ],
+      "source": "write_delivery_dir channel filter"
+    },
+    "get_candidate": {
+      "action": "lookup",
+      "args": [
+        "candidate_id"
+      ],
+      "source": "delivery.json → channels.algebraic.alternatives[]"
+    },
+    "list_pending_scope": {
+      "action": "read",
+      "source": "delivery.json → channels.algebraic.pending_scope"
+    },
+    "list_software_targets": {
+      "action": "read",
+      "source": "profile.json → software[]"
+    },
+    "verify_pending": {
+      "action": "validate",
+      "args": [
+        "answer"
+      ],
+      "reject_if": "ok == false",
+      "source": "swind::product::verify_pending(answer, pending_scope)"
+    }
+  }
+}

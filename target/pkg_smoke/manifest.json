@@ -1,0 +1,275 @@
+{
+  "ai_mode": "plant_engineer",
+  "artifacts": [
+    {
+      "kind": "delivery",
+      "media_type": "application/json",
+      "path": "delivery.json"
+    },
+    {
+      "kind": "profile",
+      "media_type": "application/json",
+      "path": "profile.json"
+    },
+    {
+      "kind": "markdown",
+      "media_type": "text/markdown",
+      "path": "industry.md"
+    },
+    {
+      "kind": "excel_csv",
+      "media_type": "text/csv",
+      "path": "excel/alternatives.csv"
+    },
+    {
+      "kind": "excel_csv",
+      "media_type": "text/csv",
+      "path": "excel/params.csv"
+    },
+    {
+      "kind": "excel_csv",
+      "media_type": "text/csv",
+      "path": "excel/pending.csv"
+    },
+    {
+      "kind": "excel_csv",
+      "media_type": "text/csv",
+      "path": "excel/pending_cover.csv"
+    },
+    {
+      "kind": "excel_csv",
+      "media_type": "text/csv",
+      "path": "excel/rejections.csv"
+    },
+    {
+      "kind": "excel_csv",
+      "media_type": "text/csv",
+      "path": "excel/request.csv"
+    },
+    {
+      "kind": "excel_csv",
+      "media_type": "text/csv",
+      "path": "excel/summary.csv"
+    },
+    {
+      "kind": "excel_manifest",
+      "media_type": "application/json",
+      "path": "excel/workbook.json"
+    },
+    {
+      "kind": "scene_3d",
+      "media_type": "application/json",
+      "path": "scene_3d.json"
+    },
+    {
+      "kind": "drawing_svg",
+      "media_type": "image/svg+xml",
+      "path": "drawings/plan.svg"
+    },
+    {
+      "kind": "drawing_dxf",
+      "media_type": "application/dxf",
+      "path": "drawings/plan.dxf"
+    },
+    {
+      "kind": "drawing_svg",
+      "media_type": "image/svg+xml",
+      "path": "drawings/rank2/plan.svg"
+    },
+    {
+      "kind": "drawing_dxf",
+      "media_type": "application/dxf",
+      "path": "drawings/rank2/plan.dxf"
+    },
+    {
+      "kind": "drawing_svg",
+      "media_type": "image/svg+xml",
+      "path": "drawings/rank3/plan.svg"
+    },
+    {
+      "kind": "drawing_dxf",
+      "media_type": "application/dxf",
+      "path": "drawings/rank3/plan.dxf"
+    },
+    {
+      "kind": "drawing_svg",
+      "media_type": "image/svg+xml",
+      "path": "drawings/rank4/plan.svg"
+    },
+    {
+      "kind": "drawing_dxf",
+      "media_type": "application/dxf",
+      "path": "drawings/rank4/plan.dxf"
+    },
+    {
+      "kind": "drawing_svg",
+      "media_type": "image/svg+xml",
+      "path": "drawings/rank5/plan.svg"
+    },
+    {
+      "kind": "drawing_dxf",
+      "media_type": "application/dxf",
+      "path": "drawings/rank5/plan.dxf"
+    },
+    {
+      "kind": "dxf_handoff",
+      "media_type": "application/json",
+      "path": "drawings/dxf_handoff.json"
+    },
+    {
+      "kind": "drawing_manifest",
+      "media_type": "application/json",
+      "path": "drawings/drawings.json"
+    },
+    {
+      "kind": "obj",
+      "media_type": "model/obj",
+      "path": "scene_rank1.obj"
+    },
+    {
+      "kind": "gltf",
+      "media_type": "model/gltf+json",
+      "path": "scene_rank1.gltf"
+    },
+    {
+      "kind": "obj",
+      "media_type": "model/obj",
+      "path": "scene_rank2.obj"
+    },
+    {
+      "kind": "gltf",
+      "media_type": "model/gltf+json",
+      "path": "scene_rank2.gltf"
+    },
+    {
+      "kind": "obj",
+      "media_type": "model/obj",
+      "path": "scene_rank3.obj"
+    },
+    {
+      "kind": "gltf",
+      "media_type": "model/gltf+json",
+      "path": "scene_rank3.gltf"
+    },
+    {
+      "kind": "obj",
+      "media_type": "model/obj",
+      "path": "scene_rank4.obj"
+    },
+    {
+      "kind": "gltf",
+      "media_type": "model/gltf+json",
+      "path": "scene_rank4.gltf"
+    },
+    {
+      "kind": "obj",
+      "media_type": "model/obj",
+      "path": "scene_rank5.obj"
+    },
+    {
+      "kind": "gltf",
+      "media_type": "model/gltf+json",
+      "path": "scene_rank5.gltf"
+    },
+    {
+      "kind": "integration_json",
+      "media_type": "application/json",
+      "path": "integrations/ai_host.json"
+    },
+    {
+      "kind": "integration_json",
+      "media_type": "application/json",
+      "path": "integrations/software_index.json"
+    },
+    {
+      "kind": "integration_json",
+      "media_type": "application/json",
+      "path": "integrations/bim_envelope.json"
+    },
+    {
+      "kind": "integrations_manifest",
+      "media_type": "application/json",
+      "path": "integrations/integrations.json"
+    },
+    {
+      "kind": "host_tools",
+      "media_type": "application/json",
+      "path": "integrations/host_tools.json"
+    },
+    {
+      "kind": "contract",
+      "media_type": "application/json",
+      "path": "integrations/contract.json"
+    },
+    {
+      "kind": "json_schema",
+      "media_type": "application/schema+json",
+      "path": "integrations/schemas/ai_host.json"
+    },
+    {
+      "kind": "json_schema",
+      "media_type": "application/schema+json",
+      "path": "integrations/schemas/dxf_notes.json"
+    },
+    {
+      "kind": "json_schema",
+      "media_type": "application/schema+json",
+      "path": "integrations/schemas/geojson_feature.json"
+    },
+    {
+      "kind": "json_schema",
+      "media_type": "application/schema+json",
+      "path": "integrations/schemas/minimal_record.json"
+    },
+    {
+      "kind": "ai_context",
+      "media_type": "application/json",
+      "path": "ai_context.json"
+    },
+    {
+      "kind": "pending_page",
+      "media_type": "text/markdown",
+      "path": "PENDING.md"
+    },
+    {
+      "kind": "disclaimer",
+      "media_type": "text/markdown",
+      "path": "DISCLAIMER.md"
+    },
+    {
+      "kind": "pending_cover",
+      "media_type": "image/svg+xml",
+      "path": "PENDING_COVER.svg"
+    },
+    {
+      "kind": "scale_policy",
+      "media_type": "application/json",
+      "path": "scale_policy.json"
+    },
+    {
+      "kind": "provenance",
+      "media_type": "application/json",
+      "path": "provenance.json"
+    }
+  ],
+  "domain": "industry",
+  "mandatory": [
+    "PENDING.md",
+    "DISCLAIMER.md",
+    "provenance.json"
+  ],
+  "pack_id": "steam_electrification",
+  "pending_scope": [
+    "CSA_B51_ONTARIO",
+    "REFRIG_CODE_HP"
+  ],
+  "run_key": "cust-pkg/steam-pkg",
+  "schema": "swind.delivery.v1",
+  "software": [
+    "autocad_librecad",
+    "blender_freecad",
+    "excel_sheets",
+    "ifc_spatial",
+    "openai_compatible"
+  ]
+}

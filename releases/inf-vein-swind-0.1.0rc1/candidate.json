@@ -5,10 +5,16 @@
   "wheel_sha256": "6baf323704ba20105c351d4ad6800ed99651efc6105a1d6167a0495a2ad9dd96",
   "modules": 7,
   "published": false,
+  "staged_in_git": true,
   "checks": {
     "wheel_build": true,
-    "isolated_import": true
+    "isolated_import": true,
+    "sha256_match": true
   },
-  "binary_enc": null,
-  "note": "Wheel stays local; git push ships source + this candidate freeze only."
+  "install": {
+    "python": "3.12",
+    "key_environment": "INF_VEIN_SWIND_KEY_FILE",
+    "command": "pip install cryptography>=42 && pip install --no-index --no-deps --force-reinstall releases/inf-vein-swind-0.1.0rc1/inf_vein_swind-0.1.0rc1-cp312-none-any.whl"
+  },
+  "note": "Encrypted wheel is staged under releases/ as the install package. License key stays outside the repository."
 }

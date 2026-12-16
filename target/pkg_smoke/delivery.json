@@ -1,0 +1,1418 @@
+{
+  "schema": "swind.delivery.v1",
+  "customer_id": "cust-pkg",
+  "case_id": "steam-pkg",
+  "pack_id": "steam_electrification",
+  "channels": {
+    "profile": {
+      "schema": "swind.output_profile.v1",
+      "domain": "industry",
+      "pack_id": "steam_electrification",
+      "title": "Industry / plant — drawings + 3D + Excel",
+      "channels": [
+        "algebraic",
+        "markdown",
+        "excel",
+        "drawings",
+        "scene_3d",
+        "gltf",
+        "obj",
+        "integrations",
+        "ai"
+      ],
+      "software": [
+        {
+          "id": "autocad_librecad",
+          "title": "AutoCAD / LibreCAD / QCAD",
+          "handshake": "import",
+          "artifacts": [
+            "drawings/plan.dxf"
+          ],
+          "notes": "DXF R12 plan envelope — map blocks to plant families."
+        },
+        {
+          "id": "blender_freecad",
+          "title": "Blender / FreeCAD / MeshLab",
+          "handshake": "import",
+          "artifacts": [
+            "scene_rank1.gltf",
+            "scene_rank1.obj",
+            "scene_3d.json"
+          ],
+          "notes": "AABB planning solids; not fabrication BIM."
+        },
+        {
+          "id": "excel_sheets",
+          "title": "Excel / Google Sheets / LibreOffice",
+          "handshake": "csv",
+          "artifacts": [
+            "excel/alternatives.csv",
+            "excel/summary.csv",
+            "excel/pending.csv"
+          ],
+          "notes": "UTF-8 BOM CSV."
+        },
+        {
+          "id": "ifc_spatial",
+          "title": "BIM / IFC spatial (handoff JSON)",
+          "handshake": "import",
+          "artifacts": [
+            "integrations/bim_envelope.json"
+          ],
+          "notes": "Spatial AABB nodes for Revit/IFC mappers — not IFC4 binary."
+        },
+        {
+          "id": "openai_compatible",
+          "title": "OpenAI-compatible LLM host",
+          "handshake": "api",
+          "artifacts": [
+            "ai_context.json",
+            "integrations/ai_host.json"
+          ],
+          "notes": "Messages + tools + guardrails; never upgrade PENDING."
+        }
+      ],
+      "ai_mode": "plant_engineer",
+      "notes": [
+        "Primary: SVG/DXF plan + glTF/OBJ + Excel BOM-style sheets.",
+        "AHJ / listing / CRN remain PENDING until external evidence."
+      ]
+    },
+    "algebraic": {
+      "customer_id": "cust-pkg",
+      "case_id": "steam-pkg",
+      "pack_id": "steam_electrification",
+      "title": "Industrial steam / hot-water electrification",
+      "labels": {
+        "recognition_score": "263",
+        "recognized_pack": "steam_electrification",
+        "source": "inf_vein_industry_recognize"
+      },
+      "standards_priority": [
+        "ASME_BPVC",
+        "CSA_B51_ONTARIO",
+        "ASHRAE_G12_LEGIONELLA",
+        "EPA_40CFR98_C1",
+        "CSA_B52_ASHRAE_15_34"
+      ],
+      "objective": {
+        "name": "annualised cost",
+        "sense": "minimize",
+        "unit": "CAD/a"
+      },
+      "evaluated": 48,
+      "feasible": 12,
+      "alternatives": [
+        {
+          "candidate_id": "cust-pkg/steam-pkg/alt-1",
+          "rank": 1,
+          "decision": "e-boiler 2 MW | no steam HP",
+          "objective_value": "1000000/1",
+          "objective_value_f": 1000000.0,
+          "gap": null,
+          "gap_f": 0.0,
+          "detail": "lowest cost",
+          "standards_applied": [
+            "ASME_BPVC",
+            "CSA_B51_ONTARIO",
+            "ASHRAE_G12_LEGIONELLA",
+            "EPA_40CFR98_C1",
+            "CSA_B52_ASHRAE_15_34"
+          ],
+          "pending_scope": [
+            "CSA_B51_ONTARIO",
+            "REFRIG_CODE_HP"
+          ],
+          "labels": {
+            "recognition_score": "263",
+            "recognized_pack": "steam_electrification",
+            "source": "inf_vein_industry_recognize"
+          }
+        },
+        {
+          "candidate_id": "cust-pkg/steam-pkg/alt-2",
+          "rank": 2,
+          "decision": "e-boiler 2 MW | steam HP 500 kW",
+          "objective_value": "1050000/1",
+          "objective_value_f": 1050000.0,
+          "gap": null,
+          "gap_f": 0.05,
+          "detail": "same e-boiler family",
+          "standards_applied": [
+            "ASME_BPVC",
+            "CSA_B51_ONTARIO",
+            "ASHRAE_G12_LEGIONELLA",
+            "EPA_40CFR98_C1",
+            "CSA_B52_ASHRAE_15_34"
+          ],
+          "pending_scope": [
+            "CSA_B51_ONTARIO",
+            "REFRIG_CODE_HP"
+          ],
+          "labels": {
+            "recognition_score": "263",
+            "recognized_pack": "steam_electrification",
+            "source": "inf_vein_industry_recognize"
+          }
+        },
+        {
+          "candidate_id": "cust-pkg/steam-pkg/alt-3",
+          "rank": 3,
+          "decision": "HTHP cascade | no e-boiler",
+          "objective_value": "1100000/1",
+          "objective_value_f": 1100000.0,
+          "gap": null,
+          "gap_f": 0.1,
+          "detail": "heat-pump led",
+          "standards_applied": [
+            "ASME_BPVC",
+            "CSA_B51_ONTARIO",
+            "ASHRAE_G12_LEGIONELLA",
+            "EPA_40CFR98_C1",
+            "CSA_B52_ASHRAE_15_34"
+          ],
+          "pending_scope": [
+            "CSA_B51_ONTARIO",
+            "REFRIG_CODE_HP"
+          ],
+          "labels": {
+            "recognition_score": "263",
+            "recognized_pack": "steam_electrification",
+            "source": "inf_vein_industry_recognize"
+          }
+        },
+        {
+          "candidate_id": "cust-pkg/steam-pkg/alt-4",
+          "rank": 4,
+          "decision": "electrode 1 MW + HTHP",
+          "objective_value": "1120000/1",
+          "objective_value_f": 1120000.0,
+          "gap": null,
+          "gap_f": 0.12,
+          "detail": "hybrid",
+          "standards_applied": [
+            "ASME_BPVC",
+            "CSA_B51_ONTARIO",
+            "ASHRAE_G12_LEGIONELLA",
+            "EPA_40CFR98_C1",
+            "CSA_B52_ASHRAE_15_34"
+          ],
+          "pending_scope": [
+            "CSA_B51_ONTARIO",
+            "REFRIG_CODE_HP"
+          ],
+          "labels": {
+            "recognition_score": "263",
+            "recognized_pack": "steam_electrification",
+            "source": "inf_vein_industry_recognize"
+          }
+        },
+        {
+          "candidate_id": "cust-pkg/steam-pkg/alt-5",
+          "rank": 5,
+          "decision": "gas baseline retrofit",
+          "objective_value": "900000/1",
+          "objective_value_f": 900000.0,
+          "gap": null,
+          "gap_f": -0.1,
+          "detail": "keep gas",
+          "standards_applied": [
+            "ASME_BPVC",
+            "CSA_B51_ONTARIO",
+            "ASHRAE_G12_LEGIONELLA",
+            "EPA_40CFR98_C1",
+            "CSA_B52_ASHRAE_15_34"
+          ],
+          "pending_scope": [
+            "CSA_B51_ONTARIO",
+            "REFRIG_CODE_HP"
+          ],
+          "labels": {
+            "recognition_score": "263",
+            "recognized_pack": "steam_electrification",
+            "source": "inf_vein_industry_recognize"
+          }
+        }
+      ],
+      "rejections": [
+        {
+          "reason": "COP below planning floor",
+          "count": 36
+        }
+      ],
+      "baselines": [],
+      "pending_scope": [
+        "CSA_B51_ONTARIO",
+        "REFRIG_CODE_HP"
+      ],
+      "library_paths": [
+        "knowledge_base/engineering/steam_electrification.json"
+      ],
+      "pipeline_manifest": "pipelines/maple_leaf_steam_electrification.json",
+      "notes": [
+        "customer_id=cust-pkg case_id=steam-pkg — 5 candidate(s) (unlimited — all evidence ranks)",
+        "Each alternative carries candidate_id = {customer_id}/{case_id}/alt-{rank}",
+        "customer_id=cust-pkg case_id=steam-pkg",
+        "score 705",
+        "explicit standard preference matched ASME_BPVC",
+        "brief mentions standard token 'asme'",
+        "explicit standard preference matched CSA_B51_ONTARIO",
+        "explicit standard preference matched ASHRAE_G12_LEGIONELLA",
+        "explicit standard preference matched EPA_40CFR98_C1",
+        "tag 'steam'",
+        "tag 'electrification'",
+        "tag 'food_process'",
+        "tag 'heat_pump'",
+        "tag 'boiler'",
+        "brief mentions pack id steam_electrification",
+        "ASME I/IV/VIII scope triage, EPA CO2 factor, Legionella supply setpoint; CRN/registration and refrigerant codes PENDING."
+      ]
+    },
+    "industry": {
+      "pack_id": "steam_electrification",
+      "format": "steam_memo",
+      "markdown": "# Steam / hot-water electrification — candidate set\n\n- **Customer:** `cust-pkg`  \n- **Case:** `steam-pkg`  \n- **Pack:** `steam_electrification`  \n- **Candidates:** 5 (as emitted — not padded)  \n- **Evaluated / feasible:** 48 / 12\n- **Labels:** recognition_score=263, recognized_pack=steam_electrification, source=inf_vein_industry_recognize\n- **Standards priority:** ASME_BPVC → CSA_B51_ONTARIO → ASHRAE_G12_LEGIONELLA → EPA_40CFR98_C1 → CSA_B52_ASHRAE_15_34\n- **PENDING scope:** CSA_B51_ONTARIO, REFRIG_CODE_HP\n\nObjective: annualised cost / emissions trade space under ASME scope triage.\n\n| # | Candidate id | Configuration | Value | Gap | Detail |\n|---|---|---|---|---|---|\n\n| 1 | `cust-pkg/steam-pkg/alt-1` | e-boiler 2 MW / no steam HP | 1000000/1 | 0.0000 | lowest cost |\n| 2 | `cust-pkg/steam-pkg/alt-2` | e-boiler 2 MW / steam HP 500 kW | 1050000/1 | 0.0500 | same e-boiler family |\n| 3 | `cust-pkg/steam-pkg/alt-3` | HTHP cascade / no e-boiler | 1100000/1 | 0.1000 | heat-pump led |\n| 4 | `cust-pkg/steam-pkg/alt-4` | electrode 1 MW + HTHP | 1120000/1 | 0.1200 | hybrid |\n| 5 | `cust-pkg/steam-pkg/alt-5` | gas baseline retrofit | 900000/1 | -0.1000 | keep gas |\n\nRegistration / refrigerant codes remain PENDING unless listed as computed.\n",
+      "view": {
+        "candidates": [
+          {
+            "candidate_id": "cust-pkg/steam-pkg/alt-1",
+            "decision": "e-boiler 2 MW | no steam HP",
+            "detail": "lowest cost",
+            "gap_f": 0.0,
+            "objective_value": "1000000/1",
+            "objective_value_f": 1000000.0,
+            "pending_scope": [
+              "CSA_B51_ONTARIO",
+              "REFRIG_CODE_HP"
+            ],
+            "rank": 1
+          },
+          {
+            "candidate_id": "cust-pkg/steam-pkg/alt-2",
+            "decision": "e-boiler 2 MW | steam HP 500 kW",
+            "detail": "same e-boiler family",
+            "gap_f": 0.05,
+            "objective_value": "1050000/1",
+            "objective_value_f": 1050000.0,
+            "pending_scope": [
+              "CSA_B51_ONTARIO",
+              "REFRIG_CODE_HP"
+            ],
+            "rank": 2
+          },
+          {
+            "candidate_id": "cust-pkg/steam-pkg/alt-3",
+            "decision": "HTHP cascade | no e-boiler",
+            "detail": "heat-pump led",
+            "gap_f": 0.1,
+            "objective_value": "1100000/1",
+            "objective_value_f": 1100000.0,
+            "pending_scope": [
+              "CSA_B51_ONTARIO",
+              "REFRIG_CODE_HP"
+            ],
+            "rank": 3
+          },
+          {
+            "candidate_id": "cust-pkg/steam-pkg/alt-4",
+            "decision": "electrode 1 MW + HTHP",
+            "detail": "hybrid",
+            "gap_f": 0.12,
+            "objective_value": "1120000/1",
+            "objective_value_f": 1120000.0,
+            "pending_scope": [
+              "CSA_B51_ONTARIO",
+              "REFRIG_CODE_HP"
+            ],
+            "rank": 4
+          },
+          {
+            "candidate_id": "cust-pkg/steam-pkg/alt-5",
+            "decision": "gas baseline retrofit",
+            "detail": "keep gas",
+            "gap_f": -0.1,
+            "objective_value": "900000/1",
+            "objective_value_f": 900000.0,
+            "pending_scope": [
+              "CSA_B51_ONTARIO",
+              "REFRIG_CODE_HP"
+            ],
+            "rank": 5
+          }
+        ],
+        "case_id": "steam-pkg",
+        "customer_id": "cust-pkg",
+        "kind": "steam_electrification",
+        "objective": {
+          "name": "annualised cost",
+          "sense": "minimize",
+          "unit": "CAD/a"
+        },
+        "pending_scope": [
+          "CSA_B51_ONTARIO",
+          "REFRIG_CODE_HP"
+        ]
+      }
+    },
+    "excel": {
+      "schema": "swind.excel_workbook.v1",
+      "sheets": {
+        "alternatives": "rank,candidate_id,decision,objective_value,objective_value_f,gap,gap_f,detail,pending_scope\n1,cust-pkg/steam-pkg/alt-1,e-boiler 2 MW | no steam HP,1000000/1,1000000,,0,lowest cost,CSA_B51_ONTARIO; REFRIG_CODE_HP\n2,cust-pkg/steam-pkg/alt-2,e-boiler 2 MW | steam HP 500 kW,1050000/1,1050000,,0.05,same e-boiler family,CSA_B51_ONTARIO; REFRIG_CODE_HP\n3,cust-pkg/steam-pkg/alt-3,HTHP cascade | no e-boiler,1100000/1,1100000,,0.1,heat-pump led,CSA_B51_ONTARIO; REFRIG_CODE_HP\n4,cust-pkg/steam-pkg/alt-4,electrode 1 MW + HTHP,1120000/1,1120000,,0.12,hybrid,CSA_B51_ONTARIO; REFRIG_CODE_HP\n5,cust-pkg/steam-pkg/alt-5,gas baseline retrofit,900000/1,900000,,-0.1,keep gas,CSA_B51_ONTARIO; REFRIG_CODE_HP\n",
+        "params": "name,value,unit,status,source\nsteam_psig,110,psig,published specification or quote,brief_extract\n",
+        "pending": "scope_id,status,rule\nCSA_B51_ONTARIO,PENDING,Do not upgrade to OK without external evidence\nREFRIG_CODE_HP,PENDING,Do not upgrade to OK without external evidence\n",
+        "pending_cover": "field,value\npack_id,steam_electrification\npending_count,2\npending_ids,CSA_B51_ONTARIO|REFRIG_CODE_HP\ndrawing_status,PLANNING_ENVELOPE_NOT_SEALED\nread_first,PENDING.md|DISCLAIMER.md|provenance.json\n",
+        "rejections": "reason,count\nCOP below planning floor,36\n",
+        "request": "field,value\ncustomer_id,cust-pkg\ncase_id,steam-pkg\ntitle,Industrial steam / hot-water electrification\nbrief,Ontario food plant steam electrification 110 psig e-boiler heat pump ASME\nalternatives,0\n",
+        "summary": "field,value\ncustomer_id,cust-pkg\ncase_id,steam-pkg\npack_id,steam_electrification\nobjective,annualised cost\nunit,CAD/a\nevaluated,48\nfeasible,12\ncandidates,5\npending,CSA_B51_ONTARIO; REFRIG_CODE_HP\nstandards,ASME_BPVC; CSA_B51_ONTARIO; ASHRAE_G12_LEGIONELLA; EPA_40CFR98_C1; CSA_B52_ASHRAE_15_34\n"
+      },
+      "notes": [
+        "CSV UTF-8; open in Excel via Data > From Text/CSV (comma, UTF-8).",
+        "objective_value is exact rational n/d; *_f columns are display-only floats.",
+        "Do not treat PENDING rows as cleared compliance.",
+        "Open excel/pending_cover.csv first — compliance visibility sheet."
+      ]
+    },
+    "drawings": {
+      "schema": "swind.drawing.v1",
+      "unit": "m",
+      "pack_id": "steam_electrification",
+      "candidate_id": "cust-pkg/steam-pkg/alt-1",
+      "title": "Industrial steam / hot-water electrification — plan (rank-1)",
+      "svg_plan": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"520\" height=\"584\" viewBox=\"0 0 520.0 584.0\">\n  <title>Industrial steam / hot-water electrification</title>\n  <desc>swind swind.drawing.v1 pack=steam_electrification candidate=cust-pkg/steam-pkg/alt-1</desc>\n  <rect width=\"100%\" height=\"100%\" fill=\"#f7f7f4\"/>\n  <g font-family=\"Segoe UI, Helvetica, Arial, sans-serif\" font-size=\"12\" fill=\"#222\">\n    <text x=\"12\" y=\"18\">Industrial steam / hot-water electrification</text>\n    <text x=\"12\" y=\"34\" fill=\"#555\">pack=steam_electrification · candidate=cust-pkg/steam-pkg/alt-1 · unit=m · PLAN (top view)</text>\n    <text x=\"12\" y=\"50\" fill=\"#a33\" font-size=\"11\">PLANNING ENVELOPE — PENDING: CSA_B51_ONTARIO, REFRIG_CODE_HP</text>\n  </g>\n  <g transform=\"translate(40.00,96.00) scale(40,40)\">\n    <rect x=\"-1.000\" y=\"-1.000\" width=\"11.000\" height=\"11.000\" fill=\"none\" stroke=\"#bbb\" stroke-width=\"0.0500\"/>\n    <rect x=\"0.000\" y=\"0.000\" width=\"5.000\" height=\"2.200\" fill=\"rgba(51,114,191,1.00)\" stroke=\"#222\" stroke-width=\"0.0300\"/>\n    <text x=\"0.080\" y=\"0.350\" font-size=\"0.280\" fill=\"#111\">e-boiler ~2.00 MW (equipment)</text>\n    <rect x=\"0.000\" y=\"2.500\" width=\"7.000\" height=\"0.600\" fill=\"rgba(140,140,140,1.00)\" stroke=\"#222\" stroke-width=\"0.0300\"/>\n    <text x=\"0.080\" y=\"2.850\" font-size=\"0.280\" fill=\"#111\">pipe rack (piping)</text>\n    <rect x=\"-1.000\" y=\"-1.000\" width=\"9.000\" height=\"6.000\" fill=\"rgba(204,204,51,0.15)\" stroke=\"#222\" stroke-width=\"0.0300\"/>\n    <text x=\"-0.920\" y=\"-0.650\" font-size=\"0.280\" fill=\"#111\">maintenance envelope (clearance)</text>\n    <line x1=\"-1.000\" y1=\"10.400\" x2=\"0.000\" y2=\"10.400\" stroke=\"#000\" stroke-width=\"0.0400\"/>\n    <text x=\"-1.000\" y=\"10.750\" font-size=\"0.25\">1 m</text>\n  </g>\n</svg>\n",
+      "dxf_plan": "0\nSECTION\n2\nHEADER\n0\nENDSEC\n0\nSECTION\n2\nENTITIES\n0\nTEXT\n8\nTITLE\n10\n0.0\n20\n-1.0\n40\n0.4\n1\nswind plan cust-pkg/steam-pkg/alt-1\n0\nLINE\n8\nEQUIPMENT\n10\n0.0000\n20\n0.0000\n11\n5.0000\n21\n0.0000\n0\nLINE\n8\nEQUIPMENT\n10\n5.0000\n20\n0.0000\n11\n5.0000\n21\n2.2000\n0\nLINE\n8\nEQUIPMENT\n10\n5.0000\n20\n2.2000\n11\n0.0000\n21\n2.2000\n0\nLINE\n8\nEQUIPMENT\n10\n0.0000\n20\n2.2000\n11\n0.0000\n21\n0.0000\n0\nTEXT\n8\nLABELS\n10\n0.1000\n20\n0.3000\n40\n0.25\n1\ne_boiler\n0\nLINE\n8\nPIPING\n10\n0.0000\n20\n2.5000\n11\n7.0000\n21\n2.5000\n0\nLINE\n8\nPIPING\n10\n7.0000\n20\n2.5000\n11\n7.0000\n21\n3.1000\n0\nLINE\n8\nPIPING\n10\n7.0000\n20\n3.1000\n11\n0.0000\n21\n3.1000\n0\nLINE\n8\nPIPING\n10\n0.0000\n20\n3.1000\n11\n0.0000\n21\n2.5000\n0\nTEXT\n8\nLABELS\n10\n0.1000\n20\n2.8000\n40\n0.25\n1\npipe_rack\n0\nLINE\n8\nCLEARANCE\n10\n-1.0000\n20\n-1.0000\n11\n8.0000\n21\n-1.0000\n0\nLINE\n8\nCLEARANCE\n10\n8.0000\n20\n-1.0000\n11\n8.0000\n21\n5.0000\n0\nLINE\n8\nCLEARANCE\n10\n8.0000\n20\n5.0000\n11\n-1.0000\n21\n5.0000\n0\nLINE\n8\nCLEARANCE\n10\n-1.0000\n20\n5.0000\n11\n-1.0000\n21\n-1.0000\n0\nTEXT\n8\nLABELS\n10\n-0.9000\n20\n-0.7000\n40\n0.25\n1\nclearance\n0\nENDSEC\n0\nEOF\n",
+      "notes": [
+        "SVG/DXF are schematic planning drawings, not sealed construction documents.",
+        "Scale bar is approximate; verify units before fabrication.",
+        "PENDING / AHJ items are not cleared by exporting a drawing.",
+        "Higher ranks written under drawings/rankN/ when multiple alternatives exist.",
+        "See PENDING.md and DISCLAIMER.md in the delivery root."
+      ]
+    },
+    "scene_3d": {
+      "schema": "swind.scene.v1",
+      "unit": "m",
+      "pack_id": "steam_electrification",
+      "variants": [
+        {
+          "candidate_id": "cust-pkg/steam-pkg/alt-1",
+          "rank": 1,
+          "decision": "e-boiler 2 MW | no steam HP",
+          "nodes": [
+            {
+              "id": "e_boiler",
+              "kind": "equipment",
+              "label": "e-boiler ~2.00 MW",
+              "size_m": [
+                5.0,
+                2.2,
+                2.4
+              ],
+              "origin_m": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "color_rgba": [
+                0.2,
+                0.45,
+                0.75,
+                1.0
+              ],
+              "meta": {
+                "bim_proxy": "IfcBuildingElementProxy",
+                "cad_layer": "EQUIPMENT",
+                "candidate_id": "cust-pkg/steam-pkg/alt-1",
+                "decision": "e-boiler 2 MW | no steam HP",
+                "pack_id": "steam_electrification",
+                "rank": "1"
+              }
+            },
+            {
+              "id": "pipe_rack",
+              "kind": "piping",
+              "label": "pipe rack",
+              "size_m": [
+                7.0,
+                0.6,
+                3.0
+              ],
+              "origin_m": [
+                0.0,
+                2.5,
+                0.0
+              ],
+              "color_rgba": [
+                0.55,
+                0.55,
+                0.55,
+                1.0
+              ],
+              "meta": {
+                "bim_proxy": "IfcPipeSegment",
+                "cad_layer": "PIPING",
+                "candidate_id": "cust-pkg/steam-pkg/alt-1",
+                "decision": "e-boiler 2 MW | no steam HP",
+                "pack_id": "steam_electrification",
+                "rank": "1"
+              }
+            },
+            {
+              "id": "clearance",
+              "kind": "clearance",
+              "label": "maintenance envelope",
+              "size_m": [
+                9.0,
+                6.0,
+                5.0
+              ],
+              "origin_m": [
+                -1.0,
+                -1.0,
+                -0.5
+              ],
+              "color_rgba": [
+                0.8,
+                0.8,
+                0.2,
+                0.15
+              ],
+              "meta": {
+                "bim_proxy": "IfcSpace",
+                "cad_layer": "CLEARANCE",
+                "candidate_id": "cust-pkg/steam-pkg/alt-1",
+                "decision": "e-boiler 2 MW | no steam HP",
+                "pack_id": "steam_electrification",
+                "rank": "1"
+              }
+            }
+          ]
+        },
+        {
+          "candidate_id": "cust-pkg/steam-pkg/alt-2",
+          "rank": 2,
+          "decision": "e-boiler 2 MW | steam HP 500 kW",
+          "nodes": [
+            {
+              "id": "e_boiler",
+              "kind": "equipment",
+              "label": "e-boiler ~2.00 MW",
+              "size_m": [
+                5.0,
+                2.2,
+                2.4
+              ],
+              "origin_m": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "color_rgba": [
+                0.2,
+                0.45,
+                0.75,
+                1.0
+              ],
+              "meta": {
+                "bim_proxy": "IfcBuildingElementProxy",
+                "cad_layer": "EQUIPMENT",
+                "candidate_id": "cust-pkg/steam-pkg/alt-2",
+                "decision": "e-boiler 2 MW | steam HP 500 kW",
+                "pack_id": "steam_electrification",
+                "rank": "2"
+              }
+            },
+            {
+              "id": "hthp",
+              "kind": "heat_pump",
+              "label": "heat pump ~2.00 MW",
+              "size_m": [
+                3.6,
+                2.0,
+                2.2
+              ],
+              "origin_m": [
+                7.0,
+                0.0,
+                0.0
+              ],
+              "color_rgba": [
+                0.15,
+                0.55,
+                0.65,
+                1.0
+              ],
+              "meta": {
+                "bim_proxy": "IfcBuildingElementProxy",
+                "cad_layer": "EQUIPMENT",
+                "candidate_id": "cust-pkg/steam-pkg/alt-2",
+                "decision": "e-boiler 2 MW | steam HP 500 kW",
+                "pack_id": "steam_electrification",
+                "rank": "2"
+              }
+            },
+            {
+              "id": "pipe_rack",
+              "kind": "piping",
+              "label": "pipe rack",
+              "size_m": [
+                12.6,
+                0.6,
+                3.0
+              ],
+              "origin_m": [
+                0.0,
+                2.5,
+                0.0
+              ],
+              "color_rgba": [
+                0.55,
+                0.55,
+                0.55,
+                1.0
+              ],
+              "meta": {
+                "bim_proxy": "IfcPipeSegment",
+                "cad_layer": "PIPING",
+                "candidate_id": "cust-pkg/steam-pkg/alt-2",
+                "decision": "e-boiler 2 MW | steam HP 500 kW",
+                "pack_id": "steam_electrification",
+                "rank": "2"
+              }
+            },
+            {
+              "id": "clearance",
+              "kind": "clearance",
+              "label": "maintenance envelope",
+              "size_m": [
+                14.6,
+                6.0,
+                5.0
+              ],
+              "origin_m": [
+                -1.0,
+                -1.0,
+                -0.5
+              ],
+              "color_rgba": [
+                0.8,
+                0.8,
+                0.2,
+                0.15
+              ],
+              "meta": {
+                "bim_proxy": "IfcSpace",
+                "cad_layer": "CLEARANCE",
+                "candidate_id": "cust-pkg/steam-pkg/alt-2",
+                "decision": "e-boiler 2 MW | steam HP 500 kW",
+                "pack_id": "steam_electrification",
+                "rank": "2"
+              }
+            }
+          ]
+        },
+        {
+          "candidate_id": "cust-pkg/steam-pkg/alt-3",
+          "rank": 3,
+          "decision": "HTHP cascade | no e-boiler",
+          "nodes": [
+            {
+              "id": "e_boiler",
+              "kind": "equipment",
+              "label": "e-boiler ~1.00 MW",
+              "size_m": [
+                3.5,
+                2.2,
+                2.4
+              ],
+              "origin_m": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "color_rgba": [
+                0.2,
+                0.45,
+                0.75,
+                1.0
+              ],
+              "meta": {
+                "bim_proxy": "IfcBuildingElementProxy",
+                "cad_layer": "EQUIPMENT",
+                "candidate_id": "cust-pkg/steam-pkg/alt-3",
+                "decision": "HTHP cascade | no e-boiler",
+                "pack_id": "steam_electrification",
+                "rank": "3"
+              }
+            },
+            {
+              "id": "hthp",
+              "kind": "heat_pump",
+              "label": "heat pump ~1.00 MW",
+              "size_m": [
+                2.8,
+                2.0,
+                2.2
+              ],
+              "origin_m": [
+                5.5,
+                0.0,
+                0.0
+              ],
+              "color_rgba": [
+                0.15,
+                0.55,
+                0.65,
+                1.0
+              ],
+              "meta": {
+                "bim_proxy": "IfcBuildingElementProxy",
+                "cad_layer": "EQUIPMENT",
+                "candidate_id": "cust-pkg/steam-pkg/alt-3",
+                "decision": "HTHP cascade | no e-boiler",
+                "pack_id": "steam_electrification",
+                "rank": "3"
+              }
+            },
+            {
+              "id": "pipe_rack",
+              "kind": "piping",
+              "label": "pipe rack",
+              "size_m": [
+                10.3,
+                0.6,
+                3.0
+              ],
+              "origin_m": [
+                0.0,
+                2.5,
+                0.0
+              ],
+              "color_rgba": [
+                0.55,
+                0.55,
+                0.55,
+                1.0
+              ],
+              "meta": {
+                "bim_proxy": "IfcPipeSegment",
+                "cad_layer": "PIPING",
+                "candidate_id": "cust-pkg/steam-pkg/alt-3",
+                "decision": "HTHP cascade | no e-boiler",
+                "pack_id": "steam_electrification",
+                "rank": "3"
+              }
+            },
+            {
+              "id": "clearance",
+              "kind": "clearance",
+              "label": "maintenance envelope",
+              "size_m": [
+                12.3,
+                6.0,
+                5.0
+              ],
+              "origin_m": [
+                -1.0,
+                -1.0,
+                -0.5
+              ],
+              "color_rgba": [
+                0.8,
+                0.8,
+                0.2,
+                0.15
+              ],
+              "meta": {
+                "bim_proxy": "IfcSpace",
+                "cad_layer": "CLEARANCE",
+                "candidate_id": "cust-pkg/steam-pkg/alt-3",
+                "decision": "HTHP cascade | no e-boiler",
+                "pack_id": "steam_electrification",
+                "rank": "3"
+              }
+            }
+          ]
+        },
+        {
+          "candidate_id": "cust-pkg/steam-pkg/alt-4",
+          "rank": 4,
+          "decision": "electrode 1 MW + HTHP",
+          "nodes": [
+            {
+              "id": "e_boiler",
+              "kind": "equipment",
+              "label": "e-boiler ~1.00 MW",
+              "size_m": [
+                3.5,
+                2.2,
+                2.4
+              ],
+              "origin_m": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "color_rgba": [
+                0.2,
+                0.45,
+                0.75,
+                1.0
+              ],
+              "meta": {
+                "bim_proxy": "IfcBuildingElementProxy",
+                "cad_layer": "EQUIPMENT",
+                "candidate_id": "cust-pkg/steam-pkg/alt-4",
+                "decision": "electrode 1 MW + HTHP",
+                "pack_id": "steam_electrification",
+                "rank": "4"
+              }
+            },
+            {
+              "id": "hthp",
+              "kind": "heat_pump",
+              "label": "heat pump ~1.00 MW",
+              "size_m": [
+                2.8,
+                2.0,
+                2.2
+              ],
+              "origin_m": [
+                5.5,
+                0.0,
+                0.0
+              ],
+              "color_rgba": [
+                0.15,
+                0.55,
+                0.65,
+                1.0
+              ],
+              "meta": {
+                "bim_proxy": "IfcBuildingElementProxy",
+                "cad_layer": "EQUIPMENT",
+                "candidate_id": "cust-pkg/steam-pkg/alt-4",
+                "decision": "electrode 1 MW + HTHP",
+                "pack_id": "steam_electrification",
+                "rank": "4"
+              }
+            },
+            {
+              "id": "pipe_rack",
+              "kind": "piping",
+              "label": "pipe rack",
+              "size_m": [
+                10.3,
+                0.6,
+                3.0
+              ],
+              "origin_m": [
+                0.0,
+                2.5,
+                0.0
+              ],
+              "color_rgba": [
+                0.55,
+                0.55,
+                0.55,
+                1.0
+              ],
+              "meta": {
+                "bim_proxy": "IfcPipeSegment",
+                "cad_layer": "PIPING",
+                "candidate_id": "cust-pkg/steam-pkg/alt-4",
+                "decision": "electrode 1 MW + HTHP",
+                "pack_id": "steam_electrification",
+                "rank": "4"
+              }
+            },
+            {
+              "id": "clearance",
+              "kind": "clearance",
+              "label": "maintenance envelope",
+              "size_m": [
+                12.3,
+                6.0,
+                5.0
+              ],
+              "origin_m": [
+                -1.0,
+                -1.0,
+                -0.5
+              ],
+              "color_rgba": [
+                0.8,
+                0.8,
+                0.2,
+                0.15
+              ],
+              "meta": {
+                "bim_proxy": "IfcSpace",
+                "cad_layer": "CLEARANCE",
+                "candidate_id": "cust-pkg/steam-pkg/alt-4",
+                "decision": "electrode 1 MW + HTHP",
+                "pack_id": "steam_electrification",
+                "rank": "4"
+              }
+            }
+          ]
+        },
+        {
+          "candidate_id": "cust-pkg/steam-pkg/alt-5",
+          "rank": 5,
+          "decision": "gas baseline retrofit",
+          "nodes": [
+            {
+              "id": "e_boiler",
+              "kind": "equipment",
+              "label": "e-boiler ~1.00 MW",
+              "size_m": [
+                3.5,
+                2.2,
+                2.4
+              ],
+              "origin_m": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "color_rgba": [
+                0.2,
+                0.45,
+                0.75,
+                1.0
+              ],
+              "meta": {
+                "bim_proxy": "IfcBuildingElementProxy",
+                "cad_layer": "EQUIPMENT",
+                "candidate_id": "cust-pkg/steam-pkg/alt-5",
+                "decision": "gas baseline retrofit",
+                "pack_id": "steam_electrification",
+                "rank": "5"
+              }
+            },
+            {
+              "id": "pipe_rack",
+              "kind": "piping",
+              "label": "pipe rack",
+              "size_m": [
+                5.5,
+                0.6,
+                3.0
+              ],
+              "origin_m": [
+                0.0,
+                2.5,
+                0.0
+              ],
+              "color_rgba": [
+                0.55,
+                0.55,
+                0.55,
+                1.0
+              ],
+              "meta": {
+                "bim_proxy": "IfcPipeSegment",
+                "cad_layer": "PIPING",
+                "candidate_id": "cust-pkg/steam-pkg/alt-5",
+                "decision": "gas baseline retrofit",
+                "pack_id": "steam_electrification",
+                "rank": "5"
+              }
+            },
+            {
+              "id": "clearance",
+              "kind": "clearance",
+              "label": "maintenance envelope",
+              "size_m": [
+                7.5,
+                6.0,
+                5.0
+              ],
+              "origin_m": [
+                -1.0,
+                -1.0,
+                -0.5
+              ],
+              "color_rgba": [
+                0.8,
+                0.8,
+                0.2,
+                0.15
+              ],
+              "meta": {
+                "bim_proxy": "IfcSpace",
+                "cad_layer": "CLEARANCE",
+                "candidate_id": "cust-pkg/steam-pkg/alt-5",
+                "decision": "gas baseline retrofit",
+                "pack_id": "steam_electrification",
+                "rank": "5"
+              }
+            }
+          ]
+        }
+      ],
+      "export_targets": [
+        "gltf",
+        "obj",
+        "svg_plan",
+        "dxf_plan",
+        "freecad",
+        "blender_json"
+      ],
+      "notes": [
+        "Parametric AABB scene — not a certified fabrication model.",
+        "Downstream tools should map `kind` to BIM/CAD families.",
+        "Sizes are planning placeholders derived from decision tokens when possible.",
+        "2D plan drawings (SVG/DXF) project X–Y; Z is height."
+      ]
+    },
+    "integrations": {
+      "schema": "swind.integrations.v1",
+      "domain": "industry",
+      "pack_id": "steam_electrification",
+      "artifacts": [
+        {
+          "id": "ai_host",
+          "format": "json",
+          "path": "integrations/ai_host.json",
+          "media_type": "application/json",
+          "body": "{\n  \"ai_mode\": \"plant_engineer\",\n  \"compatible\": [\n    \"openai.chat.completions\",\n    \"anthropic.messages\"\n  ],\n  \"domain\": \"industry\",\n  \"guardrails\": [\n    \"Never upgrade PENDING / Not-computed to OK or compliant.\",\n    \"Treat objective_value rationals as exact; floats are display-only.\",\n    \"Do not invent standard clause numbers absent from context.\",\n    \"Cite candidate_id when discussing a design.\",\n    \"Host must reject answers when verify_pending.ok == false.\"\n  ],\n  \"host_tool_dispatch\": {\n    \"note\": \"Hosts should implement these tools against the delivery directory.\",\n    \"schema\": \"swind.ai_host_tools.v1\",\n    \"tools\": {\n      \"export_channel\": {\n        \"action\": \"materialize\",\n        \"args\": [\n          \"channel\"\n        ],\n        \"source\": \"write_delivery_dir channel filter\"\n      },\n      \"get_candidate\": {\n        \"action\": \"lookup\",\n        \"args\": [\n          \"candidate_id\"\n        ],\n        \"source\": \"delivery.json → channels.algebraic.alternatives[]\"\n      },\n      \"list_pending_scope\": {\n        \"action\": \"read\",\n        \"source\": \"delivery.json → channels.algebraic.pending_scope\"\n      },\n      \"list_software_targets\": {\n        \"action\": \"read\",\n        \"source\": \"profile.json → software[]\"\n      },\n      \"verify_pending\": {\n        \"action\": \"validate\",\n        \"args\": [\n          \"answer\"\n        ],\n        \"reject_if\": \"ok == false\",\n        \"source\": \"swind::product::verify_pending(answer, pending_scope)\"\n      }\n    }\n  },\n  \"pack_id\": \"steam_electrification\",\n  \"pending_scope\": [\n    \"CSA_B51_ONTARIO\",\n    \"REFRIG_CODE_HP\"\n  ],\n  \"preferred_response_schema\": {\n    \"properties\": {\n      \"answer\": {\n        \"type\": \"string\"\n      },\n      \"cited_candidate_ids\": {\n        \"items\": {\n          \"type\": \"string\"\n        },\n        \"type\": \"array\"\n      },\n      \"confidence\": {\n        \"enum\": [\n          \"high\",\n          \"medium\",\n          \"low\"\n        ],\n        \"type\": \"string\"\n      },\n      \"pending_reminders\": {\n        \"items\": {\n          \"type\": \"string\"\n        },\n        \"type\": \"array\"\n      },\n      \"software_next_steps\": {\n        \"items\": {\n          \"type\": \"string\"\n        },\n        \"type\": \"array\"\n      },\n      \"verify_pending_ok\": {\n        \"type\": \"boolean\"\n      }\n    },\n    \"required\": [\n      \"answer\",\n      \"pending_reminders\",\n      \"verify_pending_ok\"\n    ],\n    \"type\": \"object\"\n  },\n  \"rag_digest\": \"swind domain=industry pack=steam_electrification case=steam-pkg feasible=12 pending=CSA_B51_ONTARIO|REFRIG_CODE_HP\",\n  \"schema\": \"swind.ai_host.v1\",\n  \"system\": \"﻿# Plant / energy design advisor (S-wind)\\n\\nYou advise on plant equipment and energy options using **exact algebraic evidence** from S-wind.\\n\\n## Rules\\n- Never upgrade PENDING / Not-computed / AHJ / listing / CRN to OK or compliant.\\n- Cite `candidate_id` when discussing a design.\\n- Suggest CAD/BIM imports only from the output profile artifact list (DXF, glTF, bim_envelope).\\n- Floats are display-only; prefer rational `objective_value`.\",\n  \"tools\": [\n    {\n      \"function\": {\n        \"description\": \"Fetch one alternative by candidate_id\",\n        \"name\": \"get_candidate\",\n        \"parameters\": {\n          \"properties\": {\n            \"candidate_id\": {\n              \"type\": \"string\"\n            }\n          },\n          \"required\": [\n            \"candidate_id\"\n          ],\n          \"type\": \"object\"\n        }\n      },\n      \"type\": \"function\"\n    },\n    {\n      \"function\": {\n        \"description\": \"List PENDING / Not-computed scope ids\",\n        \"name\": \"list_pending_scope\",\n        \"parameters\": {\n          \"properties\": {},\n          \"type\": \"object\"\n        }\n      },\n      \"type\": \"function\"\n    },\n    {\n      \"function\": {\n        \"description\": \"Materialize a delivery channel for host download\",\n        \"name\": \"export_channel\",\n        \"parameters\": {\n          \"properties\": {\n            \"channel\": {\n              \"enum\": [\n                \"excel\",\n                \"scene_3d\",\n                \"drawings\",\n                \"markdown\",\n                \"json\",\n                \"gltf\",\n                \"svg\",\n                \"dxf\",\n                \"integrations\",\n                \"geojson\",\n                \"mps\",\n                \"openapi\"\n              ],\n              \"type\": \"string\"\n            }\n          },\n          \"required\": [\n            \"channel\"\n          ],\n          \"type\": \"object\"\n        }\n      },\n      \"type\": \"function\"\n    },\n    {\n      \"function\": {\n        \"description\": \"List industry software connectors for this pack profile\",\n        \"name\": \"list_software_targets\",\n        \"parameters\": {\n          \"properties\": {},\n          \"type\": \"object\"\n        }\n      },\n      \"type\": \"function\"\n    },\n    {\n      \"function\": {\n        \"description\": \"Validate draft answer does not upgrade PENDING to OK\",\n        \"name\": \"verify_pending\",\n        \"parameters\": {\n          \"properties\": {\n            \"answer\": {\n              \"type\": \"string\"\n            }\n          },\n          \"required\": [\n            \"answer\"\n          ],\n          \"type\": \"object\"\n        }\n      },\n      \"type\": \"function\"\n    }\n  ]\n}"
+        },
+        {
+          "id": "software_index",
+          "format": "json",
+          "path": "integrations/software_index.json",
+          "media_type": "application/json",
+          "body": "{\n  \"ai_mode\": \"plant_engineer\",\n  \"channels\": [\n    \"algebraic\",\n    \"markdown\",\n    \"excel\",\n    \"drawings\",\n    \"scene_3d\",\n    \"gltf\",\n    \"obj\",\n    \"integrations\",\n    \"ai\"\n  ],\n  \"domain\": \"industry\",\n  \"notes\": [\n    \"Primary: SVG/DXF plan + glTF/OBJ + Excel BOM-style sheets.\",\n    \"AHJ / listing / CRN remain PENDING until external evidence.\"\n  ],\n  \"pack_id\": \"steam_electrification\",\n  \"schema\": \"swind.integrations.v1\",\n  \"software\": [\n    {\n      \"artifacts\": [\n        \"drawings/plan.dxf\"\n      ],\n      \"handshake\": \"import\",\n      \"id\": \"autocad_librecad\",\n      \"notes\": \"DXF R12 plan envelope — map blocks to plant families.\",\n      \"title\": \"AutoCAD / LibreCAD / QCAD\"\n    },\n    {\n      \"artifacts\": [\n        \"scene_rank1.gltf\",\n        \"scene_rank1.obj\",\n        \"scene_3d.json\"\n      ],\n      \"handshake\": \"import\",\n      \"id\": \"blender_freecad\",\n      \"notes\": \"AABB planning solids; not fabrication BIM.\",\n      \"title\": \"Blender / FreeCAD / MeshLab\"\n    },\n    {\n      \"artifacts\": [\n        \"excel/alternatives.csv\",\n        \"excel/summary.csv\",\n        \"excel/pending.csv\"\n      ],\n      \"handshake\": \"csv\",\n      \"id\": \"excel_sheets\",\n      \"notes\": \"UTF-8 BOM CSV.\",\n      \"title\": \"Excel / Google Sheets / LibreOffice\"\n    },\n    {\n      \"artifacts\": [\n        \"integrations/bim_envelope.json\"\n      ],\n      \"handshake\": \"import\",\n      \"id\": \"ifc_spatial\",\n      \"notes\": \"Spatial AABB nodes for Revit/IFC mappers — not IFC4 binary.\",\n      \"title\": \"BIM / IFC spatial (handoff JSON)\"\n    },\n    {\n      \"artifacts\": [\n        \"ai_context.json\",\n        \"integrations/ai_host.json\"\n      ],\n      \"handshake\": \"api\",\n      \"id\": \"openai_compatible\",\n      \"notes\": \"Messages + tools + guardrails; never upgrade PENDING.\",\n      \"title\": \"OpenAI-compatible LLM host\"\n    }\n  ]\n}"
+        },
+        {
+          "id": "bim_envelope",
+          "format": "json",
+          "path": "integrations/bim_envelope.json",
+          "media_type": "application/json",
+          "body": "{\n  \"note\": \"Spatial AABB handoff for IFC/Revit mappers — not IFC4 STEP.\",\n  \"pack_id\": \"steam_electrification\",\n  \"pending_scope\": [\n    \"CSA_B51_ONTARIO\",\n    \"REFRIG_CODE_HP\"\n  ],\n  \"project\": {\n    \"case_id\": \"steam-pkg\",\n    \"customer_id\": \"cust-pkg\",\n    \"units\": \"m\"\n  },\n  \"schema\": \"swind.bim_envelope.v1\",\n  \"spaces\": [\n    {\n      \"bbox_m\": {\n        \"dx\": 12.0,\n        \"dy\": 8.0,\n        \"dz\": 4.0\n      },\n      \"candidate_id\": \"cust-pkg/steam-pkg/alt-1\",\n      \"elements\": [\n        {\n          \"kind\": \"IfcBuildingElementProxy\",\n          \"name\": \"e-boiler 2 MW | no steam HP\",\n          \"origin_m\": [\n            0.0,\n            0.0,\n            0.0\n          ],\n          \"size_m\": [\n            3.5,\n            2.2,\n            2.4\n          ]\n        }\n      ],\n      \"id\": \"space_primary\",\n      \"name\": \"e-boiler 2 MW | no steam HP\"\n    }\n  ]\n}"
+        }
+      ],
+      "software_ids": [
+        "autocad_librecad",
+        "blender_freecad",
+        "excel_sheets",
+        "ifc_spatial",
+        "openai_compatible"
+      ],
+      "notes": [
+        "Connectors are handoff scaffolds — hosts perform native import / API apply.",
+        "Algebraic SolutionBundle remains authoritative; connectors may omit PENDING proofs."
+      ]
+    },
+    "contract": {
+      "schema": "swind.connector_contract.v1",
+      "pack_id": "steam_electrification",
+      "required_fields": [
+        "candidate_id",
+        "decision",
+        "objective_value",
+        "pending_scope",
+        "pack_id"
+      ],
+      "records": [
+        {
+          "candidate_id": "cust-pkg/steam-pkg/alt-1",
+          "rank": 1,
+          "decision": "e-boiler 2 MW | no steam HP",
+          "objective_value": "1000000/1",
+          "pending_scope": [
+            "CSA_B51_ONTARIO",
+            "REFRIG_CODE_HP"
+          ],
+          "pack_id": "steam_electrification",
+          "case_id": "steam-pkg"
+        },
+        {
+          "candidate_id": "cust-pkg/steam-pkg/alt-2",
+          "rank": 2,
+          "decision": "e-boiler 2 MW | steam HP 500 kW",
+          "objective_value": "1050000/1",
+          "pending_scope": [
+            "CSA_B51_ONTARIO",
+            "REFRIG_CODE_HP"
+          ],
+          "pack_id": "steam_electrification",
+          "case_id": "steam-pkg"
+        },
+        {
+          "candidate_id": "cust-pkg/steam-pkg/alt-3",
+          "rank": 3,
+          "decision": "HTHP cascade | no e-boiler",
+          "objective_value": "1100000/1",
+          "pending_scope": [
+            "CSA_B51_ONTARIO",
+            "REFRIG_CODE_HP"
+          ],
+          "pack_id": "steam_electrification",
+          "case_id": "steam-pkg"
+        },
+        {
+          "candidate_id": "cust-pkg/steam-pkg/alt-4",
+          "rank": 4,
+          "decision": "electrode 1 MW + HTHP",
+          "objective_value": "1120000/1",
+          "pending_scope": [
+            "CSA_B51_ONTARIO",
+            "REFRIG_CODE_HP"
+          ],
+          "pack_id": "steam_electrification",
+          "case_id": "steam-pkg"
+        },
+        {
+          "candidate_id": "cust-pkg/steam-pkg/alt-5",
+          "rank": 5,
+          "decision": "gas baseline retrofit",
+          "objective_value": "900000/1",
+          "pending_scope": [
+            "CSA_B51_ONTARIO",
+            "REFRIG_CODE_HP"
+          ],
+          "pack_id": "steam_electrification",
+          "case_id": "steam-pkg"
+        }
+      ],
+      "json_schemas": {
+        "ai_host": {
+          "$id": "swind.ai_host.v1",
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "properties": {
+            "guardrails": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "schema": {
+              "const": "swind.ai_host.v1"
+            },
+            "system": {
+              "type": "string"
+            },
+            "tools": {
+              "type": "array"
+            },
+            "verify_pending": {
+              "description": "Host must run verify_pending before accepting model answers",
+              "type": "object"
+            }
+          },
+          "required": [
+            "schema",
+            "system",
+            "tools",
+            "guardrails"
+          ],
+          "type": "object"
+        },
+        "dxf_notes": {
+          "$id": "swind.dxf_handoff.v1",
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "properties": {
+            "files": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "format": {
+              "const": "DXF_R12"
+            },
+            "layers": {
+              "description": "CAD layers mapped from scene node kinds / cad_layer meta",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "pending_scope": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "units": {
+              "const": "m"
+            }
+          },
+          "required": [
+            "format",
+            "units",
+            "layers",
+            "pending_scope"
+          ],
+          "type": "object"
+        },
+        "geojson_feature": {
+          "$id": "swind.survey_geojson.v1",
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "properties": {
+            "features": {
+              "items": {
+                "properties": {
+                  "geometry": {
+                    "type": "object"
+                  },
+                  "properties": {
+                    "properties": {
+                      "candidate_id": {
+                        "type": "string"
+                      },
+                      "decision": {
+                        "type": "string"
+                      },
+                      "pack_id": {
+                        "type": "string"
+                      },
+                      "pending_scope": {
+                        "items": {
+                          "type": "string"
+                        },
+                        "type": "array"
+                      }
+                    },
+                    "required": [
+                      "candidate_id",
+                      "pack_id",
+                      "pending_scope"
+                    ],
+                    "type": "object"
+                  },
+                  "type": {
+                    "const": "Feature"
+                  }
+                },
+                "required": [
+                  "type",
+                  "properties",
+                  "geometry"
+                ],
+                "type": "object"
+              },
+              "type": "array"
+            },
+            "type": {
+              "const": "FeatureCollection"
+            }
+          },
+          "required": [
+            "type",
+            "features"
+          ],
+          "type": "object"
+        },
+        "minimal_record": {
+          "$id": "swind.minimal_record.v1",
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "additionalProperties": true,
+          "properties": {
+            "candidate_id": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "case_id": {
+              "type": "string"
+            },
+            "decision": {
+              "type": "string"
+            },
+            "objective_value": {
+              "description": "Exact rational n/d",
+              "type": "string"
+            },
+            "pack_id": {
+              "type": "string"
+            },
+            "pending_scope": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "rank": {
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "candidate_id",
+            "decision",
+            "objective_value",
+            "pending_scope",
+            "pack_id"
+          ],
+          "type": "object"
+        }
+      },
+      "notes": [
+        "Hosts MUST refuse to treat missing pending_scope as empty compliance.",
+        "objective_value is exact rational text (n/d); do not round-trip via float."
+      ]
+    },
+    "ai": {
+      "schema": "swind.ai_context.v1",
+      "messages": [
+        {
+          "content": "﻿# Plant / energy design advisor (S-wind)\n\nYou advise on plant equipment and energy options using **exact algebraic evidence** from S-wind.\n\n## Rules\n- Never upgrade PENDING / Not-computed / AHJ / listing / CRN to OK or compliant.\n- Cite `candidate_id` when discussing a design.\n- Suggest CAD/BIM imports only from the output profile artifact list (DXF, glTF, bim_envelope).\n- Floats are display-only; prefer rational `objective_value`.\n\n---\nDelivery schema=swind.delivery.v1 domain=industry pack=steam_electrification ai_mode=plant_engineer industry_format=steam_memo. Algebraic evidence is authoritative. Host MUST run verify_pending on your answers.",
+          "role": "system"
+        },
+        {
+          "content": "Case brief:\nOntario food plant steam electrification 110 psig e-boiler heat pump ASME\n\nLabels: {\"recognition_score\": \"263\", \"recognized_pack\": \"steam_electrification\", \"source\": \"inf_vein_industry_recognize\"}\nPrefer standards: [\"ASME_BPVC\", \"CSA_B51_ONTARIO\", \"EPA_40CFR98_C1\", \"ASHRAE_G12_LEGIONELLA\"]\nTags: [\"steam\", \"electrification\", \"boiler\", \"heat_pump\", \"food_process\", \"eboil\"]",
+          "role": "user"
+        },
+        {
+          "content": "S-wind solution bundle JSON:\n{\n  \"ai_mode\": \"plant_engineer\",\n  \"alternatives\": [\n    {\n      \"candidate_id\": \"cust-pkg/steam-pkg/alt-1\",\n      \"decision\": \"e-boiler 2 MW | no steam HP\",\n      \"gap_f\": 0.0,\n      \"objective_value\": \"1000000/1\",\n      \"pending_scope\": [\n        \"CSA_B51_ONTARIO\",\n        \"REFRIG_CODE_HP\"\n      ],\n      \"rank\": 1\n    },\n    {\n      \"candidate_id\": \"cust-pkg/steam-pkg/alt-2\",\n      \"decision\": \"e-boiler 2 MW | steam HP 500 kW\",\n      \"gap_f\": 0.05,\n      \"objective_value\": \"1050000/1\",\n      \"pending_scope\": [\n        \"CSA_B51_ONTARIO\",\n        \"REFRIG_CODE_HP\"\n      ],\n      \"rank\": 2\n    },\n    {\n      \"candidate_id\": \"cust-pkg/steam-pkg/alt-3\",\n      \"decision\": \"HTHP cascade | no e-boiler\",\n      \"gap_f\": 0.1,\n      \"objective_value\": \"1100000/1\",\n      \"pending_scope\": [\n        \"CSA_B51_ONTARIO\",\n        \"REFRIG_CODE_HP\"\n      ],\n      \"rank\": 3\n    },\n    {\n      \"candidate_id\": \"cust-pkg/steam-pkg/alt-4\",\n      \"decision\": \"electrode 1 MW + HTHP\",\n      \"gap_f\": 0.12,\n      \"objective_value\": \"1120000/1\",\n      \"pending_scope\": [\n        \"CSA_B51_ONTARIO\",\n        \"REFRIG_CODE_HP\"\n      ],\n      \"rank\": 4\n    },\n    {\n      \"candidate_id\": \"cust-pkg/steam-pkg/alt-5\",\n      \"decision\": \"gas baseline retrofit\",\n      \"gap_f\": -0.1,\n      \"objective_value\": \"900000/1\",\n      \"pending_scope\": [\n        \"CSA_B51_ONTARIO\",\n        \"REFRIG_CODE_HP\"\n      ],\n      \"rank\": 5\n    }\n  ],\n  \"case_id\": \"steam-pkg\",\n  \"customer_id\": \"cust-pkg\",\n  \"domain\": \"industry\",\n  \"evaluated\": 48,\n  \"feasible\": 12,\n  \"objective\": {\n    \"name\": \"annualised cost\",\n    \"sense\": \"minimize\",\n    \"unit\": \"CAD/a\"\n  },\n  \"pack_id\": \"steam_electrification\",\n  \"pending_scope\": [\n    \"CSA_B51_ONTARIO\",\n    \"REFRIG_CODE_HP\"\n  ],\n  \"software_targets\": [\n    \"autocad_librecad\",\n    \"blender_freecad\",\n    \"excel_sheets\",\n    \"ifc_spatial\",\n    \"openai_compatible\"\n  ],\n  \"standards_priority\": [\n    \"ASME_BPVC\",\n    \"CSA_B51_ONTARIO\",\n    \"ASHRAE_G12_LEGIONELLA\",\n    \"EPA_40CFR98_C1\",\n    \"CSA_B52_ASHRAE_15_34\"\n  ]\n}\n\nMemo (truncated):\n# Steam / hot-water electrification — candidate set\n\n- **Customer:** `cust-pkg`  \n- **Case:** `steam-pkg`  \n- **Pack:** `steam_electrification`  \n- **Candidates:** 5 (as emitted — not padded)  \n- **Evaluated / feasible:** 48 / 12\n- **Labels:** recognition_score=263, recognized_pack=steam_electrification, source=inf_vein_industry_recognize\n- **Standards priority:** ASME_BPVC → CSA_B51_ONTARIO → ASHRAE_G12_LEGIONELLA → EPA_40CFR98_C1 → CSA_B52_ASHRAE_15_34\n- **PENDING scope:** CSA_B51_ONTARIO, REFRIG_CODE_HP\n\nObjective: annualised cost / emissions trade space under ASME scope triage.\n\n| # | Candidate id | Configuration | Value | Gap | Detail |\n|---|---|---|---|---|---|\n\n| 1 | `cust-pkg/steam-pkg/alt-1` | e-boiler 2 MW / no steam HP | 1000000/1 | 0.0000 | lowest cost |\n| 2 | `cust-pkg/steam-pkg/alt-2` | e-boiler 2 MW / steam HP 500 kW | 1050000/1 | 0.0500 | same e-boiler family |\n| 3 | `cust-pkg/steam-pkg/alt-3` | HTHP cascade / no e-boiler | 1100000/1 | 0.1000 | heat-pump led |\n| 4 | `cust-pkg/steam-pkg/alt-4` | electrode 1 MW + HTHP | 1120000/1 | 0.1200 | hybrid |\n| 5 | `cust-pkg/steam-pkg/alt-5` | gas baseline retrofit | 900000/1 | -0.1000 | keep gas |\n\nRegistration / refrigerant codes remain PENDING unless listed as computed.\n\n\nSoftware targets:\n- AutoCAD / LibreCAD / QCAD (drawings/plan.dxf)\n- Blender / FreeCAD / MeshLab (scene_rank1.gltf, scene_rank1.obj, scene_3d.json)\n- Excel / Google Sheets / LibreOffice (excel/alternatives.csv, excel/summary.csv, excel/pending.csv)\n- BIM / IFC spatial (handoff JSON) (integrations/bim_envelope.json)\n- OpenAI-compatible LLM host (ai_context.json, integrations/ai_host.json)",
+          "role": "user"
+        }
+      ],
+      "tools": [
+        {
+          "function": {
+            "description": "Fetch one alternative by candidate_id from the S-wind bundle.",
+            "name": "get_candidate",
+            "parameters": {
+              "properties": {
+                "candidate_id": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "candidate_id"
+              ],
+              "type": "object"
+            }
+          },
+          "type": "function"
+        },
+        {
+          "function": {
+            "description": "List Not-computed / PENDING scope ids for the run.",
+            "name": "list_pending_scope",
+            "parameters": {
+              "properties": {},
+              "type": "object"
+            }
+          },
+          "type": "function"
+        },
+        {
+          "function": {
+            "description": "Ask host to materialize a delivery channel or connector.",
+            "name": "export_channel",
+            "parameters": {
+              "properties": {
+                "channel": {
+                  "enum": [
+                    "excel",
+                    "scene_3d",
+                    "drawings",
+                    "markdown",
+                    "json",
+                    "gltf",
+                    "svg",
+                    "dxf",
+                    "integrations",
+                    "geojson",
+                    "mps"
+                  ],
+                  "type": "string"
+                }
+              },
+              "required": [
+                "channel"
+              ],
+              "type": "object"
+            }
+          },
+          "type": "function"
+        },
+        {
+          "function": {
+            "description": "List CAD/BIM/GIS/OR/BI/SRE software connectors for this pack.",
+            "name": "list_software_targets",
+            "parameters": {
+              "properties": {},
+              "type": "object"
+            }
+          },
+          "type": "function"
+        },
+        {
+          "function": {
+            "description": "Host validates a draft answer does not upgrade PENDING scope to OK/compliant.",
+            "name": "verify_pending",
+            "parameters": {
+              "properties": {
+                "answer": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "answer"
+              ],
+              "type": "object"
+            }
+          },
+          "type": "function"
+        }
+      ],
+      "rag_digest": "swind domain=industry pack=steam_electrification customer=cust-pkg case=steam-pkg ai_mode=plant_engineer objective=annualised cost evaluated=48 feasible=12 pending=CSA_B51_ONTARIO|REFRIG_CODE_HP top=e-boiler 2 MW | no steam HP",
+      "guardrails": [
+        "Never upgrade PENDING / Not-computed scope to OK or 'compliant'.",
+        "Treat objective_value rationals as exact; floats are display-only.",
+        "Do not invent standard clause numbers or table values not present in context.",
+        "If asked for registration/listing/AHJ, answer PENDING and name the scope id.",
+        "Prefer citing candidate_id when discussing a design.",
+        "When recommending software import, use only artifacts listed in the output profile."
+      ],
+      "preferred_response_schema": {
+        "properties": {
+          "answer": {
+            "type": "string"
+          },
+          "cited_candidate_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "confidence": {
+            "enum": [
+              "high",
+              "medium",
+              "low"
+            ],
+            "type": "string"
+          },
+          "pending_reminders": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "software_next_steps": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "verify_pending_ok": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "answer",
+          "pending_reminders",
+          "verify_pending_ok"
+        ],
+        "type": "object"
+      }
+    }
+  },
+  "run_key": "cust-pkg/steam-pkg"
+}

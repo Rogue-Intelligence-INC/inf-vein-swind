@@ -1,0 +1,12 @@
+{
+  "evaluated": 48,
+  "feasible": 12,
+  "guidance": [
+    "Full exhaustive enumeration is appropriate.",
+    "Keep every feasible rank in delivery unless product caps K."
+  ],
+  "recommend_chunking": false,
+  "recommend_timeout_budget_s": null,
+  "schema": "swind.scale_policy.v1",
+  "tier": "small"
+}

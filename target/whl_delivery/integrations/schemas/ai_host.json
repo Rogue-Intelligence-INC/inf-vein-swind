@@ -1,0 +1,32 @@
+{
+  "$id": "swind.ai_host.v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "guardrails": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "schema": {
+      "const": "swind.ai_host.v1"
+    },
+    "system": {
+      "type": "string"
+    },
+    "tools": {
+      "type": "array"
+    },
+    "verify_pending": {
+      "description": "Host must run verify_pending before accepting model answers",
+      "type": "object"
+    }
+  },
+  "required": [
+    "schema",
+    "system",
+    "tools",
+    "guardrails"
+  ],
+  "type": "object"
+}

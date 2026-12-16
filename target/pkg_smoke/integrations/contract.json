@@ -1,0 +1,249 @@
+{
+  "schema": "swind.connector_contract.v1",
+  "pack_id": "steam_electrification",
+  "required_fields": [
+    "candidate_id",
+    "decision",
+    "objective_value",
+    "pending_scope",
+    "pack_id"
+  ],
+  "records": [
+    {
+      "candidate_id": "cust-pkg/steam-pkg/alt-1",
+      "rank": 1,
+      "decision": "e-boiler 2 MW | no steam HP",
+      "objective_value": "1000000/1",
+      "pending_scope": [
+        "CSA_B51_ONTARIO",
+        "REFRIG_CODE_HP"
+      ],
+      "pack_id": "steam_electrification",
+      "case_id": "steam-pkg"
+    },
+    {
+      "candidate_id": "cust-pkg/steam-pkg/alt-2",
+      "rank": 2,
+      "decision": "e-boiler 2 MW | steam HP 500 kW",
+      "objective_value": "1050000/1",
+      "pending_scope": [
+        "CSA_B51_ONTARIO",
+        "REFRIG_CODE_HP"
+      ],
+      "pack_id": "steam_electrification",
+      "case_id": "steam-pkg"
+    },
+    {
+      "candidate_id": "cust-pkg/steam-pkg/alt-3",
+      "rank": 3,
+      "decision": "HTHP cascade | no e-boiler",
+      "objective_value": "1100000/1",
+      "pending_scope": [
+        "CSA_B51_ONTARIO",
+        "REFRIG_CODE_HP"
+      ],
+      "pack_id": "steam_electrification",
+      "case_id": "steam-pkg"
+    },
+    {
+      "candidate_id": "cust-pkg/steam-pkg/alt-4",
+      "rank": 4,
+      "decision": "electrode 1 MW + HTHP",
+      "objective_value": "1120000/1",
+      "pending_scope": [
+        "CSA_B51_ONTARIO",
+        "REFRIG_CODE_HP"
+      ],
+      "pack_id": "steam_electrification",
+      "case_id": "steam-pkg"
+    },
+    {
+      "candidate_id": "cust-pkg/steam-pkg/alt-5",
+      "rank": 5,
+      "decision": "gas baseline retrofit",
+      "objective_value": "900000/1",
+      "pending_scope": [
+        "CSA_B51_ONTARIO",
+        "REFRIG_CODE_HP"
+      ],
+      "pack_id": "steam_electrification",
+      "case_id": "steam-pkg"
+    }
+  ],
+  "json_schemas": {
+    "ai_host": {
+      "$id": "swind.ai_host.v1",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "guardrails": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "schema": {
+          "const": "swind.ai_host.v1"
+        },
+        "system": {
+          "type": "string"
+        },
+        "tools": {
+          "type": "array"
+        },
+        "verify_pending": {
+          "description": "Host must run verify_pending before accepting model answers",
+          "type": "object"
+        }
+      },
+      "required": [
+        "schema",
+        "system",
+        "tools",
+        "guardrails"
+      ],
+      "type": "object"
+    },
+    "dxf_notes": {
+      "$id": "swind.dxf_handoff.v1",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "files": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "format": {
+          "const": "DXF_R12"
+        },
+        "layers": {
+          "description": "CAD layers mapped from scene node kinds / cad_layer meta",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "pending_scope": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "units": {
+          "const": "m"
+        }
+      },
+      "required": [
+        "format",
+        "units",
+        "layers",
+        "pending_scope"
+      ],
+      "type": "object"
+    },
+    "geojson_feature": {
+      "$id": "swind.survey_geojson.v1",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "features": {
+          "items": {
+            "properties": {
+              "geometry": {
+                "type": "object"
+              },
+              "properties": {
+                "properties": {
+                  "candidate_id": {
+                    "type": "string"
+                  },
+                  "decision": {
+                    "type": "string"
+                  },
+                  "pack_id": {
+                    "type": "string"
+                  },
+                  "pending_scope": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "candidate_id",
+                  "pack_id",
+                  "pending_scope"
+                ],
+                "type": "object"
+              },
+              "type": {
+                "const": "Feature"
+              }
+            },
+            "required": [
+              "type",
+              "properties",
+              "geometry"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "type": {
+          "const": "FeatureCollection"
+        }
+      },
+      "required": [
+        "type",
+        "features"
+      ],
+      "type": "object"
+    },
+    "minimal_record": {
+      "$id": "swind.minimal_record.v1",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": true,
+      "properties": {
+        "candidate_id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "case_id": {
+          "type": "string"
+        },
+        "decision": {
+          "type": "string"
+        },
+        "objective_value": {
+          "description": "Exact rational n/d",
+          "type": "string"
+        },
+        "pack_id": {
+          "type": "string"
+        },
+        "pending_scope": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "rank": {
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "candidate_id",
+        "decision",
+        "objective_value",
+        "pending_scope",
+        "pack_id"
+      ],
+      "type": "object"
+    }
+  },
+  "notes": [
+    "Hosts MUST refuse to treat missing pending_scope as empty compliance.",
+    "objective_value is exact rational text (n/d); do not round-trip via float."
+  ]
+}
