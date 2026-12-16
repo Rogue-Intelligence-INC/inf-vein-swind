@@ -1,0 +1,7 @@
+{
+  "edition": "swind",
+  "distribution": "inf-vein-swind",
+  "package": "inf_vein_swind",
+  "version": "0.1.0rc1",
+  "key_environment": "INF_VEIN_SWIND_KEY"
+}

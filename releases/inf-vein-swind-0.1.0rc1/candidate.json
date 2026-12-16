@@ -1,0 +1,14 @@
+{
+  "distribution": "inf-vein-swind",
+  "version": "0.1.0rc1",
+  "wheel": "inf_vein_swind-0.1.0rc1-cp312-none-any.whl",
+  "wheel_sha256": "6baf323704ba20105c351d4ad6800ed99651efc6105a1d6167a0495a2ad9dd96",
+  "modules": 7,
+  "published": false,
+  "checks": {
+    "wheel_build": true,
+    "isolated_import": true
+  },
+  "binary_enc": null,
+  "note": "Wheel stays local; git push ships source + this candidate freeze only."
+}

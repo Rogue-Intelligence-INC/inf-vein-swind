@@ -1,0 +1,14 @@
+[build-system]
+requires = ["cryptography>=42"]
+build-backend = "edition_build_backend"
+backend-path = ["."]
+
+[project]
+name = "inf-vein-swind"
+version = "0.1.0rc1"
+description = "Frozen inf-vein × s-wind SDK (industry recognize → LLM → s-wind)"
+requires-python = ">=3.12,<3.13"
+dependencies = ["cryptography>=42"]
+
+[project.scripts]
+inf-vein-swind = "inf_vein_swind.cli:main"

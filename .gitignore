@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.eggs/
+*.egg-info/
+dist/
+build/
+.venv/
+*.key
+*.b64
+releases/**/*.whl
+releases/**/*.enc
+.pytest_cache/
